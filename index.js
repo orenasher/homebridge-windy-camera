@@ -231,7 +231,7 @@ class WindyCameraPlatform {
       let raw = !!c.raining;
       const mode = this.cfg.weather.rainConfirm;
       if (mode !== 'none') {
-        const r = await radarHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx);
+        const r = await radarHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx, undefined, this.cfg.weather.radarFrames);
         if (r) {
           raw = mode === 'radarOnly' ? r.hit : (raw && r.hit);
           c.radarHit = r.hit;
@@ -239,12 +239,15 @@ class WindyCameraPlatform {
           if (this.cfg.debug) this.log.info(this.tr('radarCheck', { h: r.hit, t: r.frameTime, r: raw }));
         } else if (!this.radarCheckWarned) { this.radarCheckWarned = true; this.log.warn(this.tr('radarCheckFail')); }
       }
-      // Rain must be seen in N consecutive readings before the sensor turns on (filters one-off model "showers");
-      // it turns off right away on the first dry reading.
+      // Rain must be seen in N consecutive readings before the sensor turns on (filters one-off model "showers").
+      // It turns off after rainHoldReadings dry readings in a row (1 = right away; 2-3 keeps it on between scattered showers).
       this.rainStreak = raw ? (this.rainStreak || 0) + 1 : 0;
+      this.dryStreak = raw ? 0 : (this.dryStreak || 0) + 1;
+      if (raw && this.rainStreak >= (this.cfg.weather.rainConfirmReadings || 1)) this.rainOn = true;
+      else if (!raw && this.dryStreak >= (this.cfg.weather.rainHoldReadings || 1)) this.rainOn = false;
       c.rainingRaw = raw;
-      c.raining = raw && this.rainStreak >= (this.cfg.weather.rainConfirmReadings || 1);
-      this.log.info(this.tr('weather', { t: c.temp, h: c.humidity, c: c.weatherCode, r: c.raining, w: raw, p: Math.max(c.precipitation || 0, c.rain || 0, c.showers || 0) }));
+      c.raining = !!this.rainOn;
+      this.log.info(this.tr('weather', { t: c.temp, h: c.humidity, c: c.weatherCode, r: c.raining, w: raw, p: Math.max(c.precipitation || 0, c.rain || 0, c.showers || 0), d: c.radarHit }));
       this.updateSensors();
     } catch (e) {
       this.log.warn(this.tr('weatherFail', e.message));

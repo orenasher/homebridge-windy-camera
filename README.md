@@ -150,6 +150,8 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Confirm rain with the radar** - `weather.rainConfirm`: `none` (default), `radar` (rain only if the weather model **and** a radar echo at your location agree - fewer false alerts), `radarOnly` (radar echo only). Tune with `weather.radarRadiusPx` (default 2). If the radar can't be read, the weather model is used.
 
+**Scattered showers (sensor flickers or misses rain):** set `weather.radarFrames` to 2-3 (rain counts if any of the newest radar pictures shows an echo near you) and `weather.rainHoldReadings` to 2-3 (the sensor turns off only after that many dry readings in a row, 10 min each). The log line shows `radar echo=true/false` so you can see what the radar said.
+
 **Backup weather source** - `weather.fallback`: `metno` (default; if Open-Meteo is down the plugin uses MET Norway) or `none`.
 
 **Animated radar in the live view** - `map.animation: true` (+ `animationFrames` 2-12, `animationFps` 1-10). Needs a non-Windy map style (e.g. `satellite`). Snapshots stay a still picture; the live view loops the last radar frames with the time shown.
@@ -258,6 +260,8 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **חיישנים נוספים** (`sensors.*`, לכל אחד גם `*Name`): `rainSoon` (גשם צפוי בתוך `weather.soonMinutes`, ברירת מחדל 60 דקות), `storm` (קוד סופת רעמים, משבים מעל `stormGustKmh` 60, או מעל `stormHeavyMm` 4 מ״מ), `windy` (רוח מעל `windyKmh` 35), `uvHigh` (UV מעל `uvHighIndex` 6). הם באותו סוג חיישן כמו חיישן הגשם (`rainType`).
 
 **אישור גשם במכ״ם** - `weather.rainConfirm`: `none` (ברירת מחדל), `radar` (גשם רק אם מודל מזג האוויר **וגם** ההד במכ״ם במיקום שלכם מסכימים - פחות התראות שווא), `radarOnly` (רק מכ״ם). כוונון: `weather.radarRadiusPx` (ברירת מחדל 2). אם אי אפשר לקרוא את המכ״ם משתמשים במודל.
+
+**ממטרים מפוזרים (החיישן מהבהב או מפספס):** הגדירו `weather.radarFrames` ל‑2-3 (גשם נספר אם באחת מתמונות המכ״ם האחרונות יש הד לידכם) ו‑`weather.rainHoldReadings` ל‑2-3 (החיישן יכבה רק אחרי כמה קריאות יבשות ברצף, 10 דק׳ כל אחת). שורת הלוג מציגה `הד מכ״ם=true/false` כדי לראות מה המכ״ם אמר.
 
 **מקור מזג אוויר גיבוי** - `weather.fallback`: `metno` (ברירת מחדל; אם Open-Meteo לא זמין עוברים ל‑MET Norway) או `none`.
 

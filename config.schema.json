@@ -427,6 +427,25 @@
               "functionBody": "return model.weather && model.weather.rainConfirm && model.weather.rainConfirm !== 'none';"
             }
           },
+          "radarFrames": {
+            "title": "Radar frames to check (1-3) / כמה תמונות מכ״ם לבדוק",
+            "type": "integer",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Rain counts if ANY of the newest N radar frames (10 min apart) shows an echo near you. 2-3 smooths scattered showers that flicker. / גשם נספר אם באחת מ‑N תמונות המכ״ם האחרונות יש הד לידך.",
+            "condition": {
+              "functionBody": "return model.weather && model.weather.rainConfirm && model.weather.rainConfirm !== 'none';"
+            }
+          },
+          "rainHoldReadings": {
+            "title": "Keep rain on for N dry readings (1-6) / השאר גשם דלוק N קריאות יבשות",
+            "type": "integer",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 6,
+            "description": "The rain sensor turns off only after this many dry weather readings in a row (10 min each). 1 = turn off at the first dry reading (default). 2-3 stops on/off flicker during scattered showers. / החיישן יכבה רק אחרי N קריאות יבשות ברצף."
+          },
           "fallback": {
             "title": "Backup weather source / מקור גיבוי למזג אוויר",
             "type": "string",
@@ -1233,6 +1252,8 @@
         "weather.rainConfirmReadings",
         "weather.rainConfirm",
         "weather.radarRadiusPx",
+        "weather.radarFrames",
+        "weather.rainHoldReadings",
         "weather.fallback",
         "weather.soonMinutes",
         "weather.soonProbability",
