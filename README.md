@@ -10,6 +10,18 @@ A **fully standalone** Homebridge plugin that shows a live **Windy.com rain rada
 
 No other plugin (no camera-ui), no external script, no manual files. Install it, pick your city, done.
 
+<!-- community-links:start -->
+> [!TIP]
+> **💬 Apple Home Israel · בית חכם – the smart-home community on WhatsApp**
+> Get help with setup, ask questions, share ideas, and be the first to hear about new plugins and updates.
+>
+> [![Join the WhatsApp community](https://img.shields.io/badge/WhatsApp-Join%20the%20community-25D366?logo=whatsapp&logoColor=white&style=for-the-badge)](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) [![Follow the WhatsApp channel](https://img.shields.io/badge/WhatsApp-Follow%20the%20channel-128C7E?logo=whatsapp&logoColor=white&style=for-the-badge)](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+>
+> **💬 קהילת בית חכם – Apple Home Israel בוואטסאפ**
+> עזרה בהתקנה, שאלות, רעיונות לאוטומציות – והכי חשוב: שומעים ראשונים על פלאגינים חדשים ועדכונים.
+> 👥 **[הצטרפו לקהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)** · 📢 **[עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)**
+<!-- community-links:end -->
+
 ## Features
 
 - Rain radar (or satellite / clouds / wind / temperature) of your area as a HomeKit camera – snapshot **and** live view
@@ -50,6 +62,9 @@ Homebridge UI → Plugins → search `homebridge-windy-camera` → Install. Then
 By default the camera is published as a **separate accessory**: Homebridge UI → **Status** → **Unpaired Accessories** → *Windy Camera* → Setup, or in the Home app: **+ → Add Accessory → More options** and enter the same PIN as your Homebridge bridge. (Prefer it inside the bridge? Set *How to expose the camera* to "Inside the Homebridge bridge".)
 
 The sensors are normal bridge accessories and appear in Home automatically after the restart.
+
+
+> 💬 **Need help?** Ask in the [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [Follow the channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) for new plugins and updates.
 
 ## Configuration
 
@@ -230,6 +245,9 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 
 **הוספה לאפל הום:** המצלמה מתפרסמת כאביזר נפרד. ב‑Homebridge UI: **Status ← Unpaired Accessories ← Windy Camera ← Setup**, או באפליקציית הבית: **+ ← הוסף אביזר ← אפשרויות נוספות** והזינו את אותו קוד PIN של ה‑Bridge. החיישנים מופיעים אוטומטית.
 
+
+> 💬 **צריכים עזרה?** שאלו ב[קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) לפלאגינים חדשים ועדכונים.
+
 ## סגנונות מפה (צבעוני / לוויין)
 
 כברירת מחדל התמונה היא מפת Windy (רקע אפור). במסך ההגדרות ("סגנון מפה") או בבלוק `map` אפשר לבחור רקע צבעוני יותר: `satellite` (צילום לוויין), `streets` (רחובות צבעוני), `voyager` (צבעים רכים), `dark` (כהה), `topo` (טופוגרפי), או `custom` (כתובת אריחים משלך ב-`map.customTileUrl` עם `{z}` `{x}` `{y}`).
@@ -287,3 +305,17 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 ## תמיכה
 
 אם התוסף חוסך לך זמן, אפשר לקנות לי קפה: [paypal.me/orenasher](https://paypal.me/orenasher). תודה!
+
+<!-- community-links-footer:start -->
+## 💬 Community · קהילה
+
+**English** – Join **Apple Home Israel**, the smart-home community on WhatsApp: help with setup, questions, automation ideas, and news about new plugins and updates first.
+
+- 👥 [Join the WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [Follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+
+**עברית** – הצטרפו לקהילת **בית חכם – Apple Home Israel** בוואטסאפ: עזרה בהתקנה, שאלות, רעיונות לאוטומציות, ושומעים ראשונים על פלאגינים חדשים ועדכונים.
+
+- 👥 [הצטרפו לקהילה בוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [עקבו אחרי הערוץ בוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+<!-- community-links-footer:end -->
