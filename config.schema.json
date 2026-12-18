@@ -2,7 +2,7 @@
   "pluginAlias": "WindyCamera",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "Windy rain radar camera + current weather overlay + rain sensor. Standalone - no other plugin needed. מצלמת מכ״ם גשם עצמאית עם תחזית עכשווית וחיישן גשם.",
+  "headerDisplay": "📢 WhatsApp channel / ערוץ וואטסאפ: https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M · Community / קהילה: https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5 · Windy rain radar camera + current weather overlay + rain sensor. Standalone - no other plugin needed. מצלמת מכ״ם גשם עצמאית עם תחזית עכשווית וחיישן גשם.",
   "schema": {
     "type": "object",
     "properties": {
@@ -94,6 +94,420 @@
             "title": "Hadera / חדרה",
             "enum": [
               "חדרה"
+            ]
+          },
+          {
+            "title": "Rishon LeZion / ראשון לציון",
+            "enum": [
+              "ראשון לציון"
+            ]
+          },
+          {
+            "title": "Petah Tikva / פתח תקווה",
+            "enum": [
+              "פתח תקווה"
+            ]
+          },
+          {
+            "title": "Holon / חולון",
+            "enum": [
+              "חולון"
+            ]
+          },
+          {
+            "title": "Bat Yam / בת ים",
+            "enum": [
+              "בת ים"
+            ]
+          },
+          {
+            "title": "Bnei Brak / בני ברק",
+            "enum": [
+              "בני ברק"
+            ]
+          },
+          {
+            "title": "Ramat Gan / רמת גן",
+            "enum": [
+              "רמת גן"
+            ]
+          },
+          {
+            "title": "Givatayim / גבעתיים",
+            "enum": [
+              "גבעתיים"
+            ]
+          },
+          {
+            "title": "Rehovot / רחובות",
+            "enum": [
+              "רחובות"
+            ]
+          },
+          {
+            "title": "Ashkelon / אשקלון",
+            "enum": [
+              "אשקלון"
+            ]
+          },
+          {
+            "title": "Herzliya / הרצליה",
+            "enum": [
+              "הרצליה"
+            ]
+          },
+          {
+            "title": "Kfar Saba / כפר סבא",
+            "enum": [
+              "כפר סבא"
+            ]
+          },
+          {
+            "title": "Hod HaSharon / הוד השרון",
+            "enum": [
+              "הוד השרון"
+            ]
+          },
+          {
+            "title": "Ramat HaSharon / רמת השרון",
+            "enum": [
+              "רמת השרון"
+            ]
+          },
+          {
+            "title": "Lod / לוד",
+            "enum": [
+              "לוד"
+            ]
+          },
+          {
+            "title": "Ramla / רמלה",
+            "enum": [
+              "רמלה"
+            ]
+          },
+          {
+            "title": "Modiin / מודיעין",
+            "enum": [
+              "מודיעין"
+            ]
+          },
+          {
+            "title": "Ness Ziona / נס ציונה",
+            "enum": [
+              "נס ציונה"
+            ]
+          },
+          {
+            "title": "Yavne / יבנה",
+            "enum": [
+              "יבנה"
+            ]
+          },
+          {
+            "title": "Kiryat Gat / קריית גת",
+            "enum": [
+              "קריית גת"
+            ]
+          },
+          {
+            "title": "Kiryat Malakhi / קריית מלאכי",
+            "enum": [
+              "קריית מלאכי"
+            ]
+          },
+          {
+            "title": "Sderot / שדרות",
+            "enum": [
+              "שדרות"
+            ]
+          },
+          {
+            "title": "Netivot / נתיבות",
+            "enum": [
+              "נתיבות"
+            ]
+          },
+          {
+            "title": "Ofakim / אופקים",
+            "enum": [
+              "אופקים"
+            ]
+          },
+          {
+            "title": "Dimona / דימונה",
+            "enum": [
+              "דימונה"
+            ]
+          },
+          {
+            "title": "Arad / ערד",
+            "enum": [
+              "ערד"
+            ]
+          },
+          {
+            "title": "Mitzpe Ramon / מצפה רמון",
+            "enum": [
+              "מצפה רמון"
+            ]
+          },
+          {
+            "title": "Afula / עפולה",
+            "enum": [
+              "עפולה"
+            ]
+          },
+          {
+            "title": "Nazareth / נצרת",
+            "enum": [
+              "נצרת"
+            ]
+          },
+          {
+            "title": "Nof HaGalil / נצרת עילית",
+            "enum": [
+              "נצרת עילית"
+            ]
+          },
+          {
+            "title": "Tiberias / טבריה",
+            "enum": [
+              "טבריה"
+            ]
+          },
+          {
+            "title": "Safed / צפת",
+            "enum": [
+              "צפת"
+            ]
+          },
+          {
+            "title": "Kiryat Shmona / קריית שמונה",
+            "enum": [
+              "קריית שמונה"
+            ]
+          },
+          {
+            "title": "Nahariya / נהריה",
+            "enum": [
+              "נהריה"
+            ]
+          },
+          {
+            "title": "Akko / עכו",
+            "enum": [
+              "עכו"
+            ]
+          },
+          {
+            "title": "Karmiel / כרמיאל",
+            "enum": [
+              "כרמיאל"
+            ]
+          },
+          {
+            "title": "Kiryat Ata / קריית אתא",
+            "enum": [
+              "קריית אתא"
+            ]
+          },
+          {
+            "title": "Kiryat Bialik / קריית ביאליק",
+            "enum": [
+              "קריית ביאליק"
+            ]
+          },
+          {
+            "title": "Kiryat Motzkin / קריית מוצקין",
+            "enum": [
+              "קריית מוצקין"
+            ]
+          },
+          {
+            "title": "Kiryat Yam / קריית ים",
+            "enum": [
+              "קריית ים"
+            ]
+          },
+          {
+            "title": "Nesher / נשר",
+            "enum": [
+              "נשר"
+            ]
+          },
+          {
+            "title": "Tirat Carmel / טירת כרמל",
+            "enum": [
+              "טירת כרמל"
+            ]
+          },
+          {
+            "title": "Zikhron Yaakov / זכרון יעקב",
+            "enum": [
+              "זכרון יעקב"
+            ]
+          },
+          {
+            "title": "Pardes Hanna-Karkur / פרדס חנה-כרכור",
+            "enum": [
+              "פרדס חנה-כרכור"
+            ]
+          },
+          {
+            "title": "Binyamina / בנימינה",
+            "enum": [
+              "בנימינה"
+            ]
+          },
+          {
+            "title": "Caesarea / קיסריה",
+            "enum": [
+              "קיסריה"
+            ]
+          },
+          {
+            "title": "Or Akiva / אור עקיבא",
+            "enum": [
+              "אור עקיבא"
+            ]
+          },
+          {
+            "title": "Tayibe / טייבה",
+            "enum": [
+              "טייבה"
+            ]
+          },
+          {
+            "title": "Tira / טירה",
+            "enum": [
+              "טירה"
+            ]
+          },
+          {
+            "title": "Qalansawe / קלנסוואה",
+            "enum": [
+              "קלנסוואה"
+            ]
+          },
+          {
+            "title": "Umm al-Fahm / אום אל-פחם",
+            "enum": [
+              "אום אל-פחם"
+            ]
+          },
+          {
+            "title": "Beer Yaakov / באר יעקב",
+            "enum": [
+              "באר יעקב"
+            ]
+          },
+          {
+            "title": "Gedera / גדרה",
+            "enum": [
+              "גדרה"
+            ]
+          },
+          {
+            "title": "Ganei Tikva / גני תקווה",
+            "enum": [
+              "גני תקווה"
+            ]
+          },
+          {
+            "title": "Or Yehuda / אור יהודה",
+            "enum": [
+              "אור יהודה"
+            ]
+          },
+          {
+            "title": "Yehud-Monosson / יהוד-מונוסון",
+            "enum": [
+              "יהוד-מונוסון"
+            ]
+          },
+          {
+            "title": "Shoham / שוהם",
+            "enum": [
+              "שוהם"
+            ]
+          },
+          {
+            "title": "Elad / אלעד",
+            "enum": [
+              "אלעד"
+            ]
+          },
+          {
+            "title": "Rosh HaAyin / ראש העין",
+            "enum": [
+              "ראש העין"
+            ]
+          },
+          {
+            "title": "Kadima-Zoran / קדימה-צורן",
+            "enum": [
+              "קדימה-צורן"
+            ]
+          },
+          {
+            "title": "Kochav Yair / כוכב יאיר",
+            "enum": [
+              "כוכב יאיר"
+            ]
+          },
+          {
+            "title": "Ariel / אריאל",
+            "enum": [
+              "אריאל"
+            ]
+          },
+          {
+            "title": "Maale Adumim / מעלה אדומים",
+            "enum": [
+              "מעלה אדומים"
+            ]
+          },
+          {
+            "title": "Beit Shemesh / בית שמש",
+            "enum": [
+              "בית שמש"
+            ]
+          },
+          {
+            "title": "Yokneam Illit / יוקנעם עילית",
+            "enum": [
+              "יוקנעם עילית"
+            ]
+          },
+          {
+            "title": "Migdal HaEmek / מגדל העמק",
+            "enum": [
+              "מגדל העמק"
+            ]
+          },
+          {
+            "title": "Beit Shean / בית שאן",
+            "enum": [
+              "בית שאן"
+            ]
+          },
+          {
+            "title": "Katzrin / קצרין",
+            "enum": [
+              "קצרין"
+            ]
+          },
+          {
+            "title": "Metula / מטולה",
+            "enum": [
+              "מטולה"
+            ]
+          },
+          {
+            "title": "Majdal Shams / מג׳דל שמס",
+            "enum": [
+              "מג׳דל שמס"
             ]
           },
           {
@@ -422,8 +836,18 @@
             "type": "string",
             "default": "rainviewer",
             "oneOf": [
-              { "title": "RainViewer (default) / ברירת מחדל", "enum": ["rainviewer"] },
-              { "title": "Israel Meteorological Service / השירות המטאורולוגי הישראלי", "enum": ["ims"] }
+              {
+                "title": "RainViewer (default) / ברירת מחדל",
+                "enum": [
+                  "rainviewer"
+                ]
+              },
+              {
+                "title": "Israel Meteorological Service / השירות המטאורולוגי הישראלי",
+                "enum": [
+                  "ims"
+                ]
+              }
             ],
             "condition": {
               "functionBody": "return model.weather && model.weather.rainConfirm && model.weather.rainConfirm !== 'none';"
@@ -1132,8 +1556,18 @@
             "type": "string",
             "default": "rainviewer",
             "oneOf": [
-              { "title": "RainViewer (default, worldwide) / ברירת מחדל", "enum": ["rainviewer"] },
-              { "title": "Israel Meteorological Service (sharper over Israel) / השירות המטאורולוגי הישראלי", "enum": ["ims"] }
+              {
+                "title": "RainViewer (default, worldwide) / ברירת מחדל",
+                "enum": [
+                  "rainviewer"
+                ]
+              },
+              {
+                "title": "Israel Meteorological Service (sharper over Israel) / השירות המטאורולוגי הישראלי",
+                "enum": [
+                  "ims"
+                ]
+              }
             ],
             "description": "Which radar is drawn on the map (not used by the Windy map style). The Israeli service radar is sharper and updates every 5 minutes, but only covers Israel and its surroundings. / איזה מכ״ם מצויר על המפה (לא פעיל בסגנון Windy)."
           },

@@ -6,6 +6,10 @@
 
 English | [עברית](#מדריך-בעברית)
 
+> ### 📣 Join the community / הצטרפו לקהילה
+> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
+> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.
+
 A **fully standalone** Homebridge plugin that shows a live **Windy.com rain radar** as a camera in Apple Home, with the **current weather and forecast drawn on the picture**, and a **"is it raining right now?" sensor**.
 
 No other plugin (no camera-ui), no external script, no manual files. Install it, pick your city, done.
@@ -193,6 +197,10 @@ Version 2 no longer needs **homebridge-camera-ui** or any helper script.
 
 If this plugin saves you time, you can buy me a coffee: [paypal.me/orenasher](https://paypal.me/orenasher). Thank you!
 
+> ### 📣 Join the community / הצטרפו לקהילה
+> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
+> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.
+
 # מדריך בעברית
 
 תוסף **עצמאי לחלוטין** ל‑Homebridge: מכ״ם גשם של Windy.com כמצלמה באפל הום, עם **מזג האוויר העכשווי והתחזית על התמונה**, ו**חיישן "יורד גשם עכשיו?"**. בלי camera‑ui, בלי סקריפט חיצוני ובלי קבצים ידניים.
@@ -295,3 +303,7 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 ## תמיכה
 
 אם התוסף חוסך לך זמן, אפשר לקנות לי קפה: [paypal.me/orenasher](https://paypal.me/orenasher). תודה!
+
+> ### 📣 Join the community / הצטרפו לקהילה
+> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
+> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.

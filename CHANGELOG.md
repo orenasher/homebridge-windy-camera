@@ -2,6 +2,10 @@
 
 ## 2.7.0
 
+- ✅ **Many more cities.** The city list now has about 80 Israeli cities and towns (all the big cities plus the north, south, centre, Sharon and Judea areas). Anything not on the list still works with "custom" + latitude/longitude.
+- ✅ **Join the community.** The settings screen and the README now link to the WhatsApp channel, WhatsApp community, Facebook group/page and Telegram.
+- ✅ **הרבה יותר ערים.** רשימת הערים כוללת עכשיו כ‑80 ערים ויישובים בישראל (כל הערים הגדולות, הצפון, הדרום, המרכז, השרון ויהודה). מקום שאינו ברשימה עדיין עובד עם "מותאם אישית" + קווי אורך ורוחב.
+- ✅ **הצטרפו לקהילה.** מסך ההגדרות וה‑README כוללים עכשיו קישורים לערוץ הוואטסאפ, לקהילת הוואטסאפ, לקבוצת ולעמוד הפייסבוק ולטלגרם: [📢 ערוץ "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [💬 קהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 פייסבוק](https://www.facebook.com/share/g/1DbzBW7MWB/) · [✈️ טלגרם](https://t.me/homekitisrael)
 - ✅ **Israeli radar option.** New setting `map.radarSource`: `rainviewer` (default, same as before) or `ims` – the radar of the Israel Meteorological Service, sharper over Israel and updated every 5 minutes. Works with the satellite / streets / dark / topo map styles and the animated loop (not with the Windy style). The data is the Service's public radar; the credit "Radar © Israel Meteorological Service" is drawn on the picture.
 - ✅ **Rain confirmation by the Israeli radar.** New setting `weather.radarSource` (`rainviewer` default / `ims`) for the radar echo check. `radarRadiusPx` now means roughly kilometres for both sources.
 - ✅ Both options are in the designer screen too. Nothing changes unless you pick them.
