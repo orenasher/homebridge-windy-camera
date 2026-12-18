@@ -417,6 +417,18 @@
             ],
             "description": "Uses RainViewer radar at your location. Reduces false rain alerts. If the radar cannot be read, the weather model alone is used."
           },
+          "radarSource": {
+            "title": "Radar used for rain confirmation / מכ״ם לאישור גשם",
+            "type": "string",
+            "default": "rainviewer",
+            "oneOf": [
+              { "title": "RainViewer (default) / ברירת מחדל", "enum": ["rainviewer"] },
+              { "title": "Israel Meteorological Service / השירות המטאורולוגי הישראלי", "enum": ["ims"] }
+            ],
+            "condition": {
+              "functionBody": "return model.weather && model.weather.rainConfirm && model.weather.rainConfirm !== 'none';"
+            }
+          },
           "radarRadiusPx": {
             "title": "Radar echo distance (px, ~1 km each) / מרחק הד מכ״ם",
             "type": "integer",
@@ -1115,6 +1127,16 @@
               }
             ]
           },
+          "radarSource": {
+            "title": "Rain radar source / מקור מכ״ם הגשם",
+            "type": "string",
+            "default": "rainviewer",
+            "oneOf": [
+              { "title": "RainViewer (default, worldwide) / ברירת מחדל", "enum": ["rainviewer"] },
+              { "title": "Israel Meteorological Service (sharper over Israel) / השירות המטאורולוגי הישראלי", "enum": ["ims"] }
+            ],
+            "description": "Which radar is drawn on the map (not used by the Windy map style). The Israeli service radar is sharper and updates every 5 minutes, but only covers Israel and its surroundings. / איזה מכ״ם מצויר על המפה (לא פעיל בסגנון Windy)."
+          },
           "radarOpacity": {
             "title": "Radar opacity (0.2-1) / שקיפות מכ״ם",
             "type": "number",
@@ -1226,6 +1248,7 @@
         "map.style",
         "map.radar",
         "map.radarColors",
+        "map.radarSource",
         "map.radarOpacity",
         "map.marker",
         "map.attribution",
@@ -1251,6 +1274,7 @@
         "weather.rainThresholdMm",
         "weather.rainConfirmReadings",
         "weather.rainConfirm",
+        "weather.radarSource",
         "weather.radarRadiusPx",
         "weather.radarFrames",
         "weather.rainHoldReadings",

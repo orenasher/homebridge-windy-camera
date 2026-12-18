@@ -6,6 +6,7 @@ const { normalize } = require('./lib/config');
 const { fetchWeather } = require('./lib/weather');
 const { capture } = require('./lib/capture');
 const { radarHit } = require('./lib/radarcheck');
+const { imsHit } = require('./lib/ims');
 const { WindyCameraDelegate } = require('./lib/camera');
 const { t } = require('./lib/i18n');
 
@@ -231,7 +232,9 @@ class WindyCameraPlatform {
       let raw = !!c.raining;
       const mode = this.cfg.weather.rainConfirm;
       if (mode !== 'none') {
-        const r = await radarHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx, undefined, this.cfg.weather.radarFrames);
+        const r = this.cfg.weather.radarSource === 'ims'
+          ? await imsHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx, this.cfg.weather.radarFrames)
+          : await radarHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx, undefined, this.cfg.weather.radarFrames);
         if (r) {
           raw = mode === 'radarOnly' ? r.hit : (raw && r.hit);
           c.radarHit = r.hit;

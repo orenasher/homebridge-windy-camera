@@ -152,6 +152,8 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Scattered showers (sensor flickers or misses rain):** set `weather.radarFrames` to 2-3 (rain counts if any of the newest radar pictures shows an echo near you) and `weather.rainHoldReadings` to 2-3 (the sensor turns off only after that many dry readings in a row, 10 min each). The log line shows `radar echo=true/false` so you can see what the radar said.
 
+**Israeli radar:** set `map.radarSource` to `ims` to draw the Israel Meteorological Service radar (sharper over Israel, every 5 minutes) instead of RainViewer, and `weather.radarSource` to `ims` to use it for rain confirmation. Needs a non-Windy map style for the picture.
+
 **Backup weather source** - `weather.fallback`: `metno` (default; if Open-Meteo is down the plugin uses MET Norway) or `none`.
 
 **Animated radar in the live view** - `map.animation: true` (+ `animationFrames` 2-12, `animationFps` 1-10). Needs a non-Windy map style (e.g. `satellite`). Snapshots stay a still picture; the live view loops the last radar frames with the time shown.
@@ -262,6 +264,8 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **אישור גשם במכ״ם** - `weather.rainConfirm`: `none` (ברירת מחדל), `radar` (גשם רק אם מודל מזג האוויר **וגם** ההד במכ״ם במיקום שלכם מסכימים - פחות התראות שווא), `radarOnly` (רק מכ״ם). כוונון: `weather.radarRadiusPx` (ברירת מחדל 2). אם אי אפשר לקרוא את המכ״ם משתמשים במודל.
 
 **ממטרים מפוזרים (החיישן מהבהב או מפספס):** הגדירו `weather.radarFrames` ל‑2-3 (גשם נספר אם באחת מתמונות המכ״ם האחרונות יש הד לידכם) ו‑`weather.rainHoldReadings` ל‑2-3 (החיישן יכבה רק אחרי כמה קריאות יבשות ברצף, 10 דק׳ כל אחת). שורת הלוג מציגה `הד מכ״ם=true/false` כדי לראות מה המכ״ם אמר.
+
+**המכ״ם הישראלי:** הגדירו `map.radarSource` ל‑`ims` כדי לצייר את מכ״ם השירות המטאורולוגי הישראלי (חד יותר מעל ישראל, כל 5 דקות) במקום RainViewer, ו‑`weather.radarSource` ל‑`ims` כדי להשתמש בו לאישור גשם. התמונה דורשת סגנון מפה שאינו Windy.
 
 **מקור מזג אוויר גיבוי** - `weather.fallback`: `metno` (ברירת מחדל; אם Open-Meteo לא זמין עוברים ל‑MET Norway) או `none`.
 

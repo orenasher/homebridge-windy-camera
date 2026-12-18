@@ -235,9 +235,9 @@
 
   var X = {
     en: { sens: 'More sensors', soon: 'Rain soon (next hour)', storm: 'Storm', windy: 'Strong wind', uv: 'High UV', confirm: 'Confirm rain with the radar', cNone: 'Off (weather model only)', cRadar: 'Model + radar', cOnly: 'Radar only', cHint: 'Fewer false rain alerts. If the radar cannot be read, the weather model is used.',
-      mx: 'Map extras', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
+      mx: 'Map extras', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
     he: { sens: 'חיישנים נוספים', soon: 'גשם בקרוב (בשעה הקרובה)', storm: 'סערה', windy: 'רוח חזקה', uv: 'קרינת UV גבוהה', confirm: 'אישור גשם במכ״ם', cNone: 'כבוי (מודל מזג אוויר בלבד)', cRadar: 'מודל + מכ״ם', cOnly: 'מכ״ם בלבד', cHint: 'פחות התראות שווא. אם אי אפשר לקרוא את המכ״ם משתמשים במודל.',
-      mx: 'תוספות למפה', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
+      mx: 'תוספות למפה', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
   };
   function togBox(host, title, items, hint) {
     host.innerHTML = '<label class="t">' + title + '</label>';
@@ -250,6 +250,13 @@
     if (hint) { var h = document.createElement('div'); h.className = 'hint'; h.textContent = hint; host.appendChild(h); }
   }
   function setIn(group, key) { return function (v) { cfg[group] = cfg[group] || {}; cfg[group][key] = v; pushCfg(); }; }
+
+  function srcSelect(host, title, value, onPick) {
+    var l = document.createElement('label'); l.className = 't'; l.style.marginTop = '10px'; l.textContent = title; host.appendChild(l);
+    var sel = document.createElement('select');
+    [['rainviewer', X[lang].rsRv], ['ims', X[lang].rsIms]].forEach(function (a) { var op = document.createElement('option'); op.value = a[0]; op.textContent = a[1]; sel.appendChild(op); });
+    sel.value = value || 'rainviewer'; sel.onchange = function () { onPick(this.value); }; host.appendChild(sel);
+  }
   function extras(o) {
     var x = X[lang], sn = cfg.sensors || {}, mp = cfg.map || {}, wc = cfg.weather || {};
     togBox($('sensorExtra'), x.sens, [[x.soon, sn.rainSoon, setIn('sensors', 'rainSoon')], [x.storm, sn.storm, setIn('sensors', 'storm')], [x.windy, sn.windy, setIn('sensors', 'windy')], [x.uv, sn.uvHigh, setIn('sensors', 'uvHigh')]]);
@@ -258,7 +265,9 @@
     [['none', x.cNone], ['radar', x.cRadar], ['radarOnly', x.cOnly]].forEach(function (a) { var op = document.createElement('option'); op.value = a[0]; op.textContent = a[1]; sel.appendChild(op); });
     sel.value = wc.rainConfirm || 'none'; sel.onchange = function () { cfg.weather = cfg.weather || {}; cfg.weather.rainConfirm = this.value; pushCfg(); };
     cb.appendChild(sel); var h = document.createElement('div'); h.className = 'hint'; h.textContent = x.cHint; cb.appendChild(h);
+    srcSelect(cb, x.csrc, wc.radarSource, function (v) { cfg.weather = cfg.weather || {}; cfg.weather.radarSource = v; pushCfg(); });
     togBox($('mapExtra'), x.mx, [[x.clouds, mp.clouds, setIn('map', 'clouds')], [x.anim, mp.animation, setIn('map', 'animation')]], x.mxHint);
+    srcSelect($('mapExtra'), x.rsrc, mp.radarSource, function (v) { cfg.map = cfg.map || {}; cfg.map.radarSource = v; pushCfg(); });
     togBox($('ovExtra'), x.ox, [[x.sun, o.showSun, function (v) { setOv('showSun', v); }], [x.wdir, o.showWindDir, function (v) { setOv('showWindDir', v); }], [x.uvs, o.showUv, function (v) { setOv('showUv', v); }], [x.auto, o.autoTheme, function (v) { setOv('autoTheme', v); }]]);
   }
 

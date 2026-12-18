@@ -1,5 +1,14 @@
 # Changelog · מה חדש
 
+## 2.7.0
+
+- ✅ **Israeli radar option.** New setting `map.radarSource`: `rainviewer` (default, same as before) or `ims` – the radar of the Israel Meteorological Service, sharper over Israel and updated every 5 minutes. Works with the satellite / streets / dark / topo map styles and the animated loop (not with the Windy style). The data is the Service's public radar; the credit "Radar © Israel Meteorological Service" is drawn on the picture.
+- ✅ **Rain confirmation by the Israeli radar.** New setting `weather.radarSource` (`rainviewer` default / `ims`) for the radar echo check. `radarRadiusPx` now means roughly kilometres for both sources.
+- ✅ Both options are in the designer screen too. Nothing changes unless you pick them.
+- ✅ **אפשרות למכ״ם הישראלי.** הגדרה חדשה `map.radarSource`: `rainviewer` (ברירת מחדל, כמו קודם) או `ims` – מכ״ם השירות המטאורולוגי הישראלי, חד יותר מעל ישראל ומתעדכן כל 5 דקות. עובד עם סגנונות המפה לוויין / רחובות / כהה / טופוגרפי ועם לולאת האנימציה (לא עם סגנון Windy). הנתונים הם המכ״ם הציבורי של השירות, והקרדיט "Radar © Israel Meteorological Service" מצויר על התמונה.
+- ✅ **אישור גשם לפי המכ״ם הישראלי.** הגדרה חדשה `weather.radarSource` (`rainviewer` ברירת מחדל / `ims`) לבדיקת ההד. `radarRadiusPx` משמעותו עכשיו בערך קילומטרים בשני המקורות.
+- ✅ שתי האפשרויות מופיעות גם במסך המעצב. שום דבר לא משתנה בלי שבוחרים אותן.
+
 ## 2.6.0
 
 - ✅ **Steadier rain sensor.** New `weather.rainHoldReadings` (default 1 = same as before): the sensor turns off only after N dry readings in a row, so it no longer flickers on/off during scattered showers.
