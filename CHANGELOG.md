@@ -3,9 +3,7 @@
 ## 2.7.0
 
 - ✅ **Many more cities.** The city list now has about 80 Israeli cities and towns (all the big cities plus the north, south, centre, Sharon and Judea areas). Anything not on the list still works with "custom" + latitude/longitude.
-- ✅ **Join the community.** The settings screen and the README now link to the WhatsApp channel, WhatsApp community, Facebook group/page and Telegram.
 - ✅ **הרבה יותר ערים.** רשימת הערים כוללת עכשיו כ‑80 ערים ויישובים בישראל (כל הערים הגדולות, הצפון, הדרום, המרכז, השרון ויהודה). מקום שאינו ברשימה עדיין עובד עם "מותאם אישית" + קווי אורך ורוחב.
-- ✅ **הצטרפו לקהילה.** מסך ההגדרות וה‑README כוללים עכשיו קישורים לערוץ הוואטסאפ, לקהילת הוואטסאפ, לקבוצת ולעמוד הפייסבוק ולטלגרם: [📢 ערוץ "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [💬 קהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 פייסבוק](https://www.facebook.com/share/g/1DbzBW7MWB/) · [✈️ טלגרם](https://t.me/homekitisrael)
 - ✅ **Israeli radar option.** New setting `map.radarSource`: `rainviewer` (default, same as before) or `ims` – the radar of the Israel Meteorological Service, sharper over Israel and updated every 5 minutes. Works with the satellite / streets / dark / topo map styles and the animated loop (not with the Windy style). The data is the Service's public radar; the credit "Radar © Israel Meteorological Service" is drawn on the picture.
 - ✅ **Rain confirmation by the Israeli radar.** New setting `weather.radarSource` (`rainviewer` default / `ims`) for the radar echo check. `radarRadiusPx` now means roughly kilometres for both sources.
 - ✅ Both options are in the designer screen too. Nothing changes unless you pick them.
@@ -22,6 +20,21 @@
 - ✅ **המכ״ם בודק יותר מתמונה אחת.** אפשרות חדשה `weather.radarFrames` (ברירת מחדל 1 = כמו קודם, עד 3): גשם נספר אם באחת מתמונות המכ״ם האחרונות יש הד לידך. תמונות המכ״ם רחוקות 10 דקות זו מזו וממטרים הם נקודתיים, ולכן תמונה אחת מפספסת אותם לא פעם.
 - ✅ שורת מזג האוויר בלוג מציגה עכשיו גם את תוצאת המכ״ם (`הד מכ״ם=true/false`) כשאימות המכ״ם פעיל, כדי להבין למה החיישן פעל כפי שפעל.
 - ℹ️ Nothing changes unless you change these settings. / שום דבר לא משתנה אם לא משנים את ההגדרות.
+
+## 2.5.10
+
+- 📢 **A new look for the community links** – a fresh banner at the top of the settings screen and in the guide, led by the **Apple Home Israel WhatsApp channel** (new plugins and updates are posted there first), plus the WhatsApp community, the Facebook group and page, and Telegram. Nothing changes in how the plugin works.
+- 📢 **עיצוב חדש לקישורי הקהילה** – באנר חדש בראש מסך ההגדרות ובמדריך, ובמרכזו **ערוץ הוואטסאפ של בית חכם – Apple Home Israel** (פלאגינים חדשים ועדכונים מתפרסמים שם קודם), ולצידו הקהילה בוואטסאפ, הקבוצה והדף בפייסבוק והטלגרם. בפעולת הפלאגין לא השתנה כלום.
+
+## 2.5.9
+
+- 📰 **What's new, right in the settings screen** – after every update, the settings screen shows a "What's new" box with the latest changes in English and Hebrew. The release notes in Homebridge UI now also carry the links to the Apple Home Israel WhatsApp community and channel. Nothing changes in how the plugin works.
+- 📰 **מה חדש – ישר במסך ההגדרות** – אחרי כל עדכון מופיעה במסך ההגדרות תיבת "מה חדש" עם השינויים האחרונים, באנגלית ובעברית. גם הערות העדכון ב‑Homebridge UI כוללות עכשיו את הקישורים לקהילה ולערוץ של בית חכם – Apple Home Israel בוואטסאפ. בפעולת הפלאגין לא השתנה כלום.
+
+## 2.5.8
+
+- 💬 **Join the Apple Home Israel community on WhatsApp** – links to the WhatsApp community and channel now appear at the top of the settings screen and in the guide. Get help with setup, ask questions and be the first to hear about new plugins and updates. Nothing changes in how the plugin works.
+- 💬 **הצטרפו לקהילת בית חכם – Apple Home Israel בוואטסאפ** – קישורים לקהילה ולערוץ בוואטסאפ מופיעים עכשיו בראש מסך ההגדרות ובמדריך. מקבלים עזרה בהתקנה, שואלים שאלות ושומעים ראשונים על פלאגינים חדשים ועדכונים. בפעולת הפלאגין לא השתנה כלום.
 
 ## 2.5.7
 

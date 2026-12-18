@@ -6,13 +6,31 @@
 
 English | [עברית](#מדריך-בעברית)
 
-> ### 📣 Join the community / הצטרפו לקהילה
-> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
-> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.
-
 A **fully standalone** Homebridge plugin that shows a live **Windy.com rain radar** as a camera in Apple Home, with the **current weather and forecast drawn on the picture**, and a **"is it raining right now?" sensor**.
 
 No other plugin (no camera-ui), no external script, no manual files. Install it, pick your city, done.
+
+<!-- community-links:start -->
+<div align="center">
+
+<h3>📢 Apple Home Israel · בית חכם</h3>
+
+<b>New plugins, updates and smart-home tips – first on the WhatsApp channel</b><br>
+<b>פלאגינים חדשים, עדכונים וטיפים לבית החכם – קודם כל בערוץ הוואטסאפ</b>
+
+<a href="https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M"><img alt="Follow the WhatsApp channel" src="https://img.shields.io/badge/Follow%20the%20WhatsApp%20channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" height="46"></a>
+
+<a href="https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M"><b>👈 לחצו כאן ועקבו אחרי הערוץ בוואטסאפ 👉</b></a>
+
+<a href="https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5"><img alt="WhatsApp community" src="https://img.shields.io/badge/WhatsApp%20community-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
+<a href="https://www.facebook.com/share/g/1DbzBW7MWB/"><img alt="Facebook group" src="https://img.shields.io/badge/Facebook%20group-1877F2?style=for-the-badge&logo=facebook&logoColor=white"></a>
+<a href="https://www.facebook.com/share/18DkzAx47R/"><img alt="Facebook page" src="https://img.shields.io/badge/Facebook%20page-0866FF?style=for-the-badge&logo=facebook&logoColor=white"></a>
+<a href="https://t.me/homekitisrael"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
+
+<sub>👥 קהילה בוואטסאפ · 👍 קבוצה בפייסבוק · 📘 דף בפייסבוק · ✈️ טלגרם</sub>
+
+</div>
+<!-- community-links:end -->
 
 ## Features
 
@@ -54,6 +72,9 @@ Homebridge UI → Plugins → search `homebridge-windy-camera` → Install. Then
 By default the camera is published as a **separate accessory**: Homebridge UI → **Status** → **Unpaired Accessories** → *Windy Camera* → Setup, or in the Home app: **+ → Add Accessory → More options** and enter the same PIN as your Homebridge bridge. (Prefer it inside the bridge? Set *How to expose the camera* to "Inside the Homebridge bridge".)
 
 The sensors are normal bridge accessories and appear in Home automatically after the restart.
+
+
+> 📢 **Stay updated:** [follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) for new plugins and updates first. Need help? Ask in the [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5), the [Facebook group](https://www.facebook.com/share/g/1DbzBW7MWB/) or on [Telegram](https://t.me/homekitisrael).
 
 ## Configuration
 
@@ -197,10 +218,6 @@ Version 2 no longer needs **homebridge-camera-ui** or any helper script.
 
 If this plugin saves you time, you can buy me a coffee: [paypal.me/orenasher](https://paypal.me/orenasher). Thank you!
 
-> ### 📣 Join the community / הצטרפו לקהילה
-> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
-> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.
-
 # מדריך בעברית
 
 תוסף **עצמאי לחלוטין** ל‑Homebridge: מכ״ם גשם של Windy.com כמצלמה באפל הום, עם **מזג האוויר העכשווי והתחזית על התמונה**, ו**חיישן "יורד גשם עכשיו?"**. בלי camera‑ui, בלי סקריפט חיצוני ובלי קבצים ידניים.
@@ -241,6 +258,9 @@ If this plugin saves you time, you can buy me a coffee: [paypal.me/orenasher](ht
 Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פתחו **Settings**, בחרו עיר, שמרו, והפעילו מחדש.
 
 **הוספה לאפל הום:** המצלמה מתפרסמת כאביזר נפרד. ב‑Homebridge UI: **Status ← Unpaired Accessories ← Windy Camera ← Setup**, או באפליקציית הבית: **+ ← הוסף אביזר ← אפשרויות נוספות** והזינו את אותו קוד PIN של ה‑Bridge. החיישנים מופיעים אוטומטית.
+
+
+> 📢 **רוצים להתעדכן?** [עקבו אחרי ערוץ הוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) – פלאגינים חדשים ועדכונים קודם כל שם. צריכים עזרה? שאלו ב[קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5), ב[קבוצת הפייסבוק](https://www.facebook.com/share/g/1DbzBW7MWB/) או ב[טלגרם](https://t.me/homekitisrael).
 
 ## סגנונות מפה (צבעוני / לוויין)
 
@@ -304,6 +324,32 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 
 אם התוסף חוסך לך זמן, אפשר לקנות לי קפה: [paypal.me/orenasher](https://paypal.me/orenasher). תודה!
 
-> ### 📣 Join the community / הצטרפו לקהילה
-> **📢 [WhatsApp channel – "בית חכם - Apple Home Israel"](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** · [💬 WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [👥 Facebook group "Apple HomeKit Israel"](https://www.facebook.com/share/g/1DbzBW7MWB/) · [📄 Facebook page](https://www.facebook.com/share/18DkzAx47R/) · [✈️ Telegram](https://t.me/homekitisrael)
-> Tips, updates and new Homebridge plugins for Apple Home. / טיפים, עדכונים ותוספים חדשים ל‑Homebridge ול‑Apple Home.
+<!-- community-links-footer:start -->
+## 📢 Community · קהילה
+
+<div align="center">
+
+<a href="https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M"><img alt="Follow the WhatsApp channel" src="https://img.shields.io/badge/Follow%20the%20WhatsApp%20channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" height="46"></a>
+
+</div>
+
+**English** – Join **Apple Home Israel**, Israel's Apple Home community. The best way to stay in the loop is the **WhatsApp channel**: new plugins, updates and smart-home tips are posted there first.
+
+| | Where | |
+|:--:|---|---|
+| 📢 | **WhatsApp channel** – news first ⭐ | **[Follow](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** |
+| 👥 | WhatsApp community – questions and help | [Join](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) |
+| 👍 | Facebook group – Apple HomeKit Israel | [Join](https://www.facebook.com/share/g/1DbzBW7MWB/) |
+| 📘 | Facebook page | [Like](https://www.facebook.com/share/18DkzAx47R/) |
+| ✈️ | Telegram channel | [Join](https://t.me/homekitisrael) |
+
+**עברית** – הצטרפו ל‑**בית חכם – Apple Home Israel**, קהילת הבית החכם של אפל בישראל. הדרך הכי טובה להתעדכן היא **ערוץ הוואטסאפ**: פלאגינים חדשים, עדכונים וטיפים מתפרסמים שם קודם.
+
+| | איפה | |
+|:--:|---|---|
+| 📢 | **ערוץ הוואטסאפ** – החדשות קודם כל ⭐ | **[עקבו](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)** |
+| 👥 | הקהילה בוואטסאפ – שאלות ועזרה | [הצטרפו](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) |
+| 👍 | הקבוצה בפייסבוק – Apple HomeKit ישראל | [הצטרפו](https://www.facebook.com/share/g/1DbzBW7MWB/) |
+| 📘 | הדף בפייסבוק | [לייק](https://www.facebook.com/share/18DkzAx47R/) |
+| ✈️ | ערוץ הטלגרם | [הצטרפו](https://t.me/homekitisrael) |
+<!-- community-links-footer:end -->

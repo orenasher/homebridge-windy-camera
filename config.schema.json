@@ -2,7 +2,7 @@
   "pluginAlias": "WindyCamera",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "📢 WhatsApp channel / ערוץ וואטסאפ: https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M · Community / קהילה: https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5 · Windy rain radar camera + current weather overlay + rain sensor. Standalone - no other plugin needed. מצלמת מכ״ם גשם עצמאית עם תחזית עכשווית וחיישן גשם.",
+  "headerDisplay": "Windy rain radar camera + current weather overlay + rain sensor. Standalone - no other plugin needed. מצלמת מכ״ם גשם עצמאית עם תחזית עכשווית וחיישן גשם.",
   "schema": {
     "type": "object",
     "properties": {
