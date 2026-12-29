@@ -187,6 +187,11 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Overlay extras** (`overlay.*`): `showSun` (sunrise/sunset), `showWindDir` (wind arrow), `showUv`, `autoTheme` (light theme turns dark at night).
 
+## New in 2.9 (everything is OFF by default)
+
+- **A different map for each camera.** `closeUp.mapStyle` and `extraLocations[].mapStyle` (`satellite`, `streets`, `voyager`, `dark`, `topo`; empty = same as the main camera). For example: satellite on the main camera and *streets* (roads and street names) on the close-up. In the designer screen, *Close-up map style*.
+- **Sharper map.** `map.sharpTiles: true` loads map tiles one zoom level deeper and scales them down, so the picture is crisper (about 4x the map downloads per picture). For even more detail raise `zoom` or set `quality` to `ultra`.
+
 ## New in 2.8 (everything is OFF by default)
 
 - **Address search.** In the settings screen, type any address (street and city) and press *Find*: the exact point is saved as your location. Note that the radar picture itself is about 600 m per pixel, so an address is as exact as the data allows.
@@ -309,6 +314,11 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **עננים (לוויין אינפרא‑אדום)** - `map.clouds: true`, `map.cloudsOpacity`. רק בסגנונות שאינם Windy.
 
 **תוספות לשכבת המידע** (`overlay.*`): `showSun` (זריחה/שקיעה), `showWindDir` (חץ כיוון רוח), `showUv`, `autoTheme` (ערכת נושא בהירה הופכת כהה בלילה).
+
+## חדש בגרסה 2.9 (הכול כבוי כברירת מחדל)
+
+- **מפה שונה לכל מצלמה.** `closeUp.mapStyle` ו‑`extraLocations[].mapStyle` (`satellite`, `streets`, `voyager`, `dark`, `topo`; ריק = כמו המצלמה הראשית). למשל: לוויין במצלמה הראשית ו*רחובות* (כבישים ושמות רחובות) במצלמה הקרובה. במסך המעצב: *סגנון מפה למצלמה הקרובה*.
+- **מפה חדה יותר.** `map.sharpTiles: true` טוען אריחי מפה ברמת זום עמוקה יותר ומקטין אותם, כך שהתמונה חדה יותר (בערך פי 4 הורדות מפה לכל תמונה). לעוד פירוט אפשר להעלות את `zoom` או לקבוע `quality` ל‑`ultra`.
 
 ## חדש בגרסה 2.8 (הכול כבוי כברירת מחדל)
 

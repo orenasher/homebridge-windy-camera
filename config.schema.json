@@ -1634,6 +1634,12 @@
             "condition": {
               "functionBody": "return model.map && model.map.animation === true;"
             }
+          },
+          "sharpTiles": {
+            "title": "Sharper map (more detail, a little more data) / מפה חדה יותר",
+            "type": "boolean",
+            "default": false,
+            "description": "Loads map tiles one zoom level deeper and scales them down, so the picture is crisper. Uses about 4x the map downloads each picture. Not used by the Windy style. / טוען אריחי מפה ברמת זום עמוקה יותר ומקטין אותם - התמונה חדה יותר. מוריד בערך פי 4 נתוני מפה בכל תמונה. לא פעיל בסגנון Windy."
           }
         }
       },
@@ -1665,6 +1671,50 @@
             "minimum": 30000,
             "maximum": 3600000,
             "description": "Default: same as the main camera. / ברירת מחדל: כמו המצלמה הראשית."
+          },
+          "mapStyle": {
+            "title": "Map style for this camera / סגנון מפה למצלמה הזו",
+            "type": "string",
+            "default": "",
+            "oneOf": [
+              {
+                "title": "Same as the main camera / כמו המצלמה הראשית",
+                "enum": [
+                  ""
+                ]
+              },
+              {
+                "title": "Satellite / לוויין",
+                "enum": [
+                  "satellite"
+                ]
+              },
+              {
+                "title": "Streets (roads and street names) / רחובות וכבישים",
+                "enum": [
+                  "streets"
+                ]
+              },
+              {
+                "title": "Voyager (soft colors) / Voyager",
+                "enum": [
+                  "voyager"
+                ]
+              },
+              {
+                "title": "Dark / כהה",
+                "enum": [
+                  "dark"
+                ]
+              },
+              {
+                "title": "Topographic / טופוגרפי",
+                "enum": [
+                  "topo"
+                ]
+              }
+            ],
+            "description": "Lets each camera look different, e.g. satellite on the main camera and streets on the close-up. / מאפשר לכל מצלמה להיראות אחרת, למשל לוויין בראשית ורחובות בקרובה."
           }
         }
       },
@@ -2197,6 +2247,50 @@
               "type": "integer",
               "minimum": 30000,
               "maximum": 3600000
+            },
+            "mapStyle": {
+              "title": "Map style for this camera / סגנון מפה למצלמה הזו",
+              "type": "string",
+              "default": "",
+              "oneOf": [
+                {
+                  "title": "Same as the main camera / כמו המצלמה הראשית",
+                  "enum": [
+                    ""
+                  ]
+                },
+                {
+                  "title": "Satellite / לוויין",
+                  "enum": [
+                    "satellite"
+                  ]
+                },
+                {
+                  "title": "Streets (roads and street names) / רחובות וכבישים",
+                  "enum": [
+                    "streets"
+                  ]
+                },
+                {
+                  "title": "Voyager (soft colors) / Voyager",
+                  "enum": [
+                    "voyager"
+                  ]
+                },
+                {
+                  "title": "Dark / כהה",
+                  "enum": [
+                    "dark"
+                  ]
+                },
+                {
+                  "title": "Topographic / טופוגרפי",
+                  "enum": [
+                    "topo"
+                  ]
+                }
+              ],
+              "description": "Lets each camera look different, e.g. satellite on the main camera and streets on the close-up. / מאפשר לכל מצלמה להיראות אחרת, למשל לוויין בראשית ורחובות בקרובה."
             }
           }
         },
@@ -2251,6 +2345,7 @@
         "map.radarOpacity",
         "map.marker",
         "map.attribution",
+        "map.sharpTiles",
         "map.customTileUrl",
         "map.clouds",
         "map.cloudsOpacity",
@@ -2380,6 +2475,7 @@
         "closeUp.enabled",
         "closeUp.zoom",
         "closeUp.name",
+        "closeUp.mapStyle",
         "closeUp.captureIntervalMs"
       ]
     },
@@ -2398,6 +2494,7 @@
             "extraLocations[].lat",
             "extraLocations[].lon",
             "extraLocations[].locationName",
+            "extraLocations[].mapStyle",
             "extraLocations[].zoom",
             "extraLocations[].sensors",
             "extraLocations[].captureIntervalMs"

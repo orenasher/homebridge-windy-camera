@@ -271,10 +271,10 @@
   var X = {
     en: { sens: 'More sensors', soon: 'Rain soon (next hour)', storm: 'Storm', windy: 'Strong wind', uv: 'High UV', confirm: 'Confirm rain with the radar', cNone: 'Off (weather model only)', cRadar: 'Model + radar', cOnly: 'Radar only', cHint: 'Fewer false rain alerts. If the radar cannot be read, the weather model is used.',
       cu: 'Close-up camera', cuOn: 'Add a zoomed-in camera on the same place', cuHint: 'A second camera in Apple Home (pair it with the same PIN). Uses more CPU; more locations are in All settings.',
-      mx: 'Map extras', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
+      mx: 'Map extras', sharp: 'Sharper map (more detail, ~4x map downloads)', cuStyle: 'Close-up map style', sSame: 'Same as the main camera', sSat: 'Satellite', sStr: 'Streets (roads and street names)', sVoy: 'Voyager (soft colors)', sDark: 'Dark', sTopo: 'Topographic', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
     he: { sens: 'חיישנים נוספים', soon: 'גשם בקרוב (בשעה הקרובה)', storm: 'סערה', windy: 'רוח חזקה', uv: 'קרינת UV גבוהה', confirm: 'אישור גשם במכ״ם', cNone: 'כבוי (מודל מזג אוויר בלבד)', cRadar: 'מודל + מכ״ם', cOnly: 'מכ״ם בלבד', cHint: 'פחות התראות שווא. אם אי אפשר לקרוא את המכ״ם משתמשים במודל.',
       cu: 'מצלמה קרובה', cuOn: 'הוסף מצלמה מוגדלת על אותו מקום', cuHint: 'מצלמה שנייה ב-Apple Home (מצמידים עם אותו PIN). צורכת עוד מעבד; מיקומים נוספים ב"כל ההגדרות".',
-      mx: 'תוספות למפה', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
+      mx: 'תוספות למפה', sharp: 'מפה חדה יותר (יותר פירוט, בערך פי 4 הורדות מפה)', cuStyle: 'סגנון מפה למצלמה הקרובה', sSame: 'כמו המצלמה הראשית', sSat: 'לוויין', sStr: 'רחובות וכבישים', sVoy: 'Voyager (צבעים רכים)', sDark: 'כהה', sTopo: 'טופוגרפי', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
   };
   function togBox(host, title, items, hint) {
     host.innerHTML = '<label class="t">' + title + '</label>';
@@ -304,7 +304,15 @@
     cb.appendChild(sel); var h = document.createElement('div'); h.className = 'hint'; h.textContent = x.cHint; cb.appendChild(h);
     srcSelect(cb, x.csrc, wc.radarSource, function (v) { cfg.weather = cfg.weather || {}; cfg.weather.radarSource = v; pushCfg(); });
     togBox($('closeBox'), x.cu, [[x.cuOn, cfg.closeUp && cfg.closeUp.enabled, setIn('closeUp', 'enabled')]], x.cuHint);
-    togBox($('mapExtra'), x.mx, [[x.clouds, mp.clouds, setIn('map', 'clouds')], [x.anim, mp.animation, setIn('map', 'animation')]], x.mxHint);
+    (function () {
+      var host = $('closeBox'), l = document.createElement('label'); l.className = 't'; l.style.marginTop = '10px'; l.textContent = x.cuStyle; host.appendChild(l);
+      var st = document.createElement('select');
+      [['', x.sSame], ['satellite', x.sSat], ['streets', x.sStr], ['voyager', x.sVoy], ['dark', x.sDark], ['topo', x.sTopo]].forEach(function (a) { var op = document.createElement('option'); op.value = a[0]; op.textContent = a[1]; st.appendChild(op); });
+      st.value = (cfg.closeUp && cfg.closeUp.mapStyle) || '';
+      st.onchange = function () { cfg.closeUp = cfg.closeUp || {}; if (this.value) cfg.closeUp.mapStyle = this.value; else delete cfg.closeUp.mapStyle; pushCfg(); };
+      host.appendChild(st);
+    })();
+    togBox($('mapExtra'), x.mx, [[x.clouds, mp.clouds, setIn('map', 'clouds')], [x.anim, mp.animation, setIn('map', 'animation')], [x.sharp, mp.sharpTiles, setIn('map', 'sharpTiles')]], x.mxHint);
     srcSelect($('mapExtra'), x.rsrc, mp.radarSource, function (v) { cfg.map = cfg.map || {}; cfg.map.radarSource = v; pushCfg(); });
     togBox($('ovExtra'), x.ox, [[x.sun, o.showSun, function (v) { setOv('showSun', v); }], [x.wdir, o.showWindDir, function (v) { setOv('showWindDir', v); }], [x.uvs, o.showUv, function (v) { setOv('showUv', v); }], [x.auto, o.autoTheme, function (v) { setOv('autoTheme', v); }]]);
   }

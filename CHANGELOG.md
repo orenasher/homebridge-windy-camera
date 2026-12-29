@@ -1,5 +1,12 @@
 # Changelog · מה חדש
 
+## 2.9.0
+
+- 🗺️ **A different map for each camera.** New `closeUp.mapStyle` and `extraLocations[].mapStyle`: satellite, streets (roads and street names), voyager, dark or topographic. For example satellite on the main camera and streets on the close-up. Also in the designer screen for the close-up camera. Empty = same as the main camera, so nothing changes unless you pick one.
+- 🔍 **Sharper map.** New `map.sharpTiles` (off by default; also a switch in the designer screen): loads map tiles one zoom level deeper and scales them down, so the satellite and street pictures are crisper. It uses about 4x the map downloads per picture.
+- 🗺️ **מפה שונה לכל מצלמה.** חדשים: `closeUp.mapStyle` ו‑`extraLocations[].mapStyle`: לוויין, רחובות (כבישים ושמות רחובות), voyager, כהה או טופוגרפי. למשל לוויין במצלמה הראשית ורחובות בקרובה. גם במסך המעצב למצלמה הקרובה. ריק = כמו המצלמה הראשית, ולכן שום דבר לא משתנה בלי שבוחרים.
+- 🔍 **מפה חדה יותר.** חדש: `map.sharpTiles` (כבוי כברירת מחדל; וגם מתג במסך המעצב): טוען אריחי מפה ברמת זום עמוקה יותר ומקטין אותם, כך שתמונות הלוויין והרחובות חדות יותר. צורך בערך פי 4 הורדות מפה לכל תמונה.
+
 ## 2.8.1
 
 - 🏷️ **New name: "Rain & Weather Radar Israel".** The plugin shows an Israeli weather forecast and radar, so the name now says so. Nothing else changes: the package name `homebridge-windy-camera`, your settings and your cameras stay the same.

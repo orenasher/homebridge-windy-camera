@@ -324,6 +324,9 @@ function prefixLog(log, label) {
 }
 
 const MAX_EXTRA = 3;
+const MAP_STYLES = ['satellite', 'streets', 'voyager', 'dark', 'topo'];
+// A camera may use its own map style; empty / unknown = same as the main camera.
+const mapWithStyle = (baseMap, style) => (MAP_STYLES.includes(style) ? Object.assign({}, baseMap, { style }) : baseMap);
 const num = (v, d, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 
 // The platform: the main location plus (optionally) a close-up camera and up to 3 extra locations.
@@ -344,6 +347,7 @@ class WindyCameraPlatform {
     if (cu.enabled) {
       const he = main.cfg.language === 'he';
       const c = Object.assign({}, base, {
+        map: mapWithStyle(base.map, cu.mapStyle),
         name: cu.name || (base.name || 'Rain Radar') + (he ? ' – קרוב' : ' – Close-up'),
         zoom: Math.round(num(cu.zoom, Math.min(12, z + 3), 3, 12)),
         captureIntervalMs: Math.round(num(cu.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000)),
@@ -360,6 +364,7 @@ class WindyCameraPlatform {
         log.warn(`[${c.name}] extra location needs a city or lat/lon - skipped / למיקום הנוסף חסרה עיר או קואורדינטות - מדלג`);
         return;
       }
+      c.map = mapWithStyle(base.map, loc.mapStyle);
       c.zoom = Math.round(num(loc.zoom, z, 3, 12));
       c.captureIntervalMs = Math.round(num(loc.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000));
       if (loc.sensors === false) c.sensors = { rain: false, temperature: false, humidity: false };
