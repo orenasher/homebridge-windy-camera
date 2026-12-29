@@ -1636,6 +1636,571 @@
             }
           }
         }
+      },
+      "closeUp": {
+        "title": "Close-up camera / מצלמה קרובה",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "title": "Add a zoomed-in camera on the same location / הוסף מצלמה מוגדלת על אותו מיקום",
+            "type": "boolean",
+            "default": false,
+            "description": "Pair it in Apple Home like the main camera (same PIN). Uses CPU for a second picture; use a longer interval if your Pi is busy. / מצמידים ב-Apple Home כמו המצלמה הראשית. צורך עוד מעבד."
+          },
+          "zoom": {
+            "title": "Close-up zoom (3-12) / זום",
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 12,
+            "description": "Default: main zoom + 3. / ברירת מחדל: הזום הראשי + 3."
+          },
+          "name": {
+            "title": "Camera name / שם המצלמה",
+            "type": "string",
+            "description": "Default: main name + Close-up. / ברירת מחדל: השם הראשי + קרוב."
+          },
+          "captureIntervalMs": {
+            "title": "Picture interval (ms) / מרווח בין תמונות",
+            "type": "integer",
+            "minimum": 30000,
+            "maximum": 3600000,
+            "description": "Default: same as the main camera. / ברירת מחדל: כמו המצלמה הראשית."
+          }
+        }
+      },
+      "extraLocations": {
+        "title": "Extra locations (up to 3) / מיקומים נוספים (עד 3)",
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Camera name / שם המצלמה",
+              "type": "string"
+            },
+            "city": {
+              "title": "City / עיר",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "Kfar Yona / כפר יונה",
+                  "enum": [
+                    "כפר יונה"
+                  ]
+                },
+                {
+                  "title": "Netanya / נתניה",
+                  "enum": [
+                    "נתניה"
+                  ]
+                },
+                {
+                  "title": "Tel Aviv - Yafo / תל אביב - יפו",
+                  "enum": [
+                    "תל אביב - יפו"
+                  ]
+                },
+                {
+                  "title": "Haifa / חיפה",
+                  "enum": [
+                    "חיפה"
+                  ]
+                },
+                {
+                  "title": "Jerusalem / ירושלים",
+                  "enum": [
+                    "ירושלים"
+                  ]
+                },
+                {
+                  "title": "Beer Sheva / באר שבע",
+                  "enum": [
+                    "באר שבע"
+                  ]
+                },
+                {
+                  "title": "Ashdod / אשדוד",
+                  "enum": [
+                    "אשדוד"
+                  ]
+                },
+                {
+                  "title": "Eilat / אילת",
+                  "enum": [
+                    "אילת"
+                  ]
+                },
+                {
+                  "title": "Raanana / רעננה",
+                  "enum": [
+                    "רעננה"
+                  ]
+                },
+                {
+                  "title": "Hadera / חדרה",
+                  "enum": [
+                    "חדרה"
+                  ]
+                },
+                {
+                  "title": "Rishon LeZion / ראשון לציון",
+                  "enum": [
+                    "ראשון לציון"
+                  ]
+                },
+                {
+                  "title": "Petah Tikva / פתח תקווה",
+                  "enum": [
+                    "פתח תקווה"
+                  ]
+                },
+                {
+                  "title": "Holon / חולון",
+                  "enum": [
+                    "חולון"
+                  ]
+                },
+                {
+                  "title": "Bat Yam / בת ים",
+                  "enum": [
+                    "בת ים"
+                  ]
+                },
+                {
+                  "title": "Bnei Brak / בני ברק",
+                  "enum": [
+                    "בני ברק"
+                  ]
+                },
+                {
+                  "title": "Ramat Gan / רמת גן",
+                  "enum": [
+                    "רמת גן"
+                  ]
+                },
+                {
+                  "title": "Givatayim / גבעתיים",
+                  "enum": [
+                    "גבעתיים"
+                  ]
+                },
+                {
+                  "title": "Rehovot / רחובות",
+                  "enum": [
+                    "רחובות"
+                  ]
+                },
+                {
+                  "title": "Ashkelon / אשקלון",
+                  "enum": [
+                    "אשקלון"
+                  ]
+                },
+                {
+                  "title": "Herzliya / הרצליה",
+                  "enum": [
+                    "הרצליה"
+                  ]
+                },
+                {
+                  "title": "Kfar Saba / כפר סבא",
+                  "enum": [
+                    "כפר סבא"
+                  ]
+                },
+                {
+                  "title": "Hod HaSharon / הוד השרון",
+                  "enum": [
+                    "הוד השרון"
+                  ]
+                },
+                {
+                  "title": "Ramat HaSharon / רמת השרון",
+                  "enum": [
+                    "רמת השרון"
+                  ]
+                },
+                {
+                  "title": "Lod / לוד",
+                  "enum": [
+                    "לוד"
+                  ]
+                },
+                {
+                  "title": "Ramla / רמלה",
+                  "enum": [
+                    "רמלה"
+                  ]
+                },
+                {
+                  "title": "Modiin / מודיעין",
+                  "enum": [
+                    "מודיעין"
+                  ]
+                },
+                {
+                  "title": "Ness Ziona / נס ציונה",
+                  "enum": [
+                    "נס ציונה"
+                  ]
+                },
+                {
+                  "title": "Yavne / יבנה",
+                  "enum": [
+                    "יבנה"
+                  ]
+                },
+                {
+                  "title": "Kiryat Gat / קריית גת",
+                  "enum": [
+                    "קריית גת"
+                  ]
+                },
+                {
+                  "title": "Kiryat Malakhi / קריית מלאכי",
+                  "enum": [
+                    "קריית מלאכי"
+                  ]
+                },
+                {
+                  "title": "Sderot / שדרות",
+                  "enum": [
+                    "שדרות"
+                  ]
+                },
+                {
+                  "title": "Netivot / נתיבות",
+                  "enum": [
+                    "נתיבות"
+                  ]
+                },
+                {
+                  "title": "Ofakim / אופקים",
+                  "enum": [
+                    "אופקים"
+                  ]
+                },
+                {
+                  "title": "Dimona / דימונה",
+                  "enum": [
+                    "דימונה"
+                  ]
+                },
+                {
+                  "title": "Arad / ערד",
+                  "enum": [
+                    "ערד"
+                  ]
+                },
+                {
+                  "title": "Mitzpe Ramon / מצפה רמון",
+                  "enum": [
+                    "מצפה רמון"
+                  ]
+                },
+                {
+                  "title": "Afula / עפולה",
+                  "enum": [
+                    "עפולה"
+                  ]
+                },
+                {
+                  "title": "Nazareth / נצרת",
+                  "enum": [
+                    "נצרת"
+                  ]
+                },
+                {
+                  "title": "Nof HaGalil / נצרת עילית",
+                  "enum": [
+                    "נצרת עילית"
+                  ]
+                },
+                {
+                  "title": "Tiberias / טבריה",
+                  "enum": [
+                    "טבריה"
+                  ]
+                },
+                {
+                  "title": "Safed / צפת",
+                  "enum": [
+                    "צפת"
+                  ]
+                },
+                {
+                  "title": "Kiryat Shmona / קריית שמונה",
+                  "enum": [
+                    "קריית שמונה"
+                  ]
+                },
+                {
+                  "title": "Nahariya / נהריה",
+                  "enum": [
+                    "נהריה"
+                  ]
+                },
+                {
+                  "title": "Akko / עכו",
+                  "enum": [
+                    "עכו"
+                  ]
+                },
+                {
+                  "title": "Karmiel / כרמיאל",
+                  "enum": [
+                    "כרמיאל"
+                  ]
+                },
+                {
+                  "title": "Kiryat Ata / קריית אתא",
+                  "enum": [
+                    "קריית אתא"
+                  ]
+                },
+                {
+                  "title": "Kiryat Bialik / קריית ביאליק",
+                  "enum": [
+                    "קריית ביאליק"
+                  ]
+                },
+                {
+                  "title": "Kiryat Motzkin / קריית מוצקין",
+                  "enum": [
+                    "קריית מוצקין"
+                  ]
+                },
+                {
+                  "title": "Kiryat Yam / קריית ים",
+                  "enum": [
+                    "קריית ים"
+                  ]
+                },
+                {
+                  "title": "Nesher / נשר",
+                  "enum": [
+                    "נשר"
+                  ]
+                },
+                {
+                  "title": "Tirat Carmel / טירת כרמל",
+                  "enum": [
+                    "טירת כרמל"
+                  ]
+                },
+                {
+                  "title": "Zikhron Yaakov / זכרון יעקב",
+                  "enum": [
+                    "זכרון יעקב"
+                  ]
+                },
+                {
+                  "title": "Pardes Hanna-Karkur / פרדס חנה-כרכור",
+                  "enum": [
+                    "פרדס חנה-כרכור"
+                  ]
+                },
+                {
+                  "title": "Binyamina / בנימינה",
+                  "enum": [
+                    "בנימינה"
+                  ]
+                },
+                {
+                  "title": "Caesarea / קיסריה",
+                  "enum": [
+                    "קיסריה"
+                  ]
+                },
+                {
+                  "title": "Or Akiva / אור עקיבא",
+                  "enum": [
+                    "אור עקיבא"
+                  ]
+                },
+                {
+                  "title": "Tayibe / טייבה",
+                  "enum": [
+                    "טייבה"
+                  ]
+                },
+                {
+                  "title": "Tira / טירה",
+                  "enum": [
+                    "טירה"
+                  ]
+                },
+                {
+                  "title": "Qalansawe / קלנסוואה",
+                  "enum": [
+                    "קלנסוואה"
+                  ]
+                },
+                {
+                  "title": "Umm al-Fahm / אום אל-פחם",
+                  "enum": [
+                    "אום אל-פחם"
+                  ]
+                },
+                {
+                  "title": "Beer Yaakov / באר יעקב",
+                  "enum": [
+                    "באר יעקב"
+                  ]
+                },
+                {
+                  "title": "Gedera / גדרה",
+                  "enum": [
+                    "גדרה"
+                  ]
+                },
+                {
+                  "title": "Ganei Tikva / גני תקווה",
+                  "enum": [
+                    "גני תקווה"
+                  ]
+                },
+                {
+                  "title": "Or Yehuda / אור יהודה",
+                  "enum": [
+                    "אור יהודה"
+                  ]
+                },
+                {
+                  "title": "Yehud-Monosson / יהוד-מונוסון",
+                  "enum": [
+                    "יהוד-מונוסון"
+                  ]
+                },
+                {
+                  "title": "Shoham / שוהם",
+                  "enum": [
+                    "שוהם"
+                  ]
+                },
+                {
+                  "title": "Elad / אלעד",
+                  "enum": [
+                    "אלעד"
+                  ]
+                },
+                {
+                  "title": "Rosh HaAyin / ראש העין",
+                  "enum": [
+                    "ראש העין"
+                  ]
+                },
+                {
+                  "title": "Kadima-Zoran / קדימה-צורן",
+                  "enum": [
+                    "קדימה-צורן"
+                  ]
+                },
+                {
+                  "title": "Kochav Yair / כוכב יאיר",
+                  "enum": [
+                    "כוכב יאיר"
+                  ]
+                },
+                {
+                  "title": "Ariel / אריאל",
+                  "enum": [
+                    "אריאל"
+                  ]
+                },
+                {
+                  "title": "Maale Adumim / מעלה אדומים",
+                  "enum": [
+                    "מעלה אדומים"
+                  ]
+                },
+                {
+                  "title": "Beit Shemesh / בית שמש",
+                  "enum": [
+                    "בית שמש"
+                  ]
+                },
+                {
+                  "title": "Yokneam Illit / יוקנעם עילית",
+                  "enum": [
+                    "יוקנעם עילית"
+                  ]
+                },
+                {
+                  "title": "Migdal HaEmek / מגדל העמק",
+                  "enum": [
+                    "מגדל העמק"
+                  ]
+                },
+                {
+                  "title": "Beit Shean / בית שאן",
+                  "enum": [
+                    "בית שאן"
+                  ]
+                },
+                {
+                  "title": "Katzrin / קצרין",
+                  "enum": [
+                    "קצרין"
+                  ]
+                },
+                {
+                  "title": "Metula / מטולה",
+                  "enum": [
+                    "מטולה"
+                  ]
+                },
+                {
+                  "title": "Majdal Shams / מג׳דל שמס",
+                  "enum": [
+                    "מג׳דל שמס"
+                  ]
+                },
+                {
+                  "title": "Custom (enter coordinates) / מותאם אישית",
+                  "enum": [
+                    "מותאם אישית (הזן קווים ידנית)"
+                  ]
+                }
+              ]
+            },
+            "lat": {
+              "title": "Latitude (when no city) / קו רוחב",
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "title": "Longitude (when no city) / קו אורך",
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "locationName": {
+              "title": "Place name on the picture / שם המקום בתמונה",
+              "type": "string"
+            },
+            "zoom": {
+              "title": "Zoom (3-12) / זום",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 12
+            },
+            "sensors": {
+              "title": "Add weather sensors for this location / הוסף חיישנים למיקום",
+              "type": "boolean",
+              "default": true
+            },
+            "captureIntervalMs": {
+              "title": "Picture interval (ms) / מרווח בין תמונות",
+              "type": "integer",
+              "minimum": 30000,
+              "maximum": 3600000
+            }
+          }
+        },
+        "description": "Each extra location is its own camera (paired separately in Apple Home, same PIN) and, if enabled, its own sensors. For a place that is not in the city list, leave City empty and fill latitude and longitude (the designer's address search gives you the numbers). / כל מיקום נוסף הוא מצלמה נפרדת (מצמידים ב-Apple Home בנפרד, אותו PIN) ואם רוצים גם חיישנים משלו."
       }
     }
   },
@@ -1804,6 +2369,40 @@
         "chromiumPath",
         "imagePath",
         "debug"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Close-up camera / מצלמה קרובה",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "closeUp.enabled",
+        "closeUp.zoom",
+        "closeUp.name",
+        "closeUp.captureIntervalMs"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Extra locations / מיקומים נוספים",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "key": "extraLocations",
+          "type": "array",
+          "items": [
+            "extraLocations[].name",
+            "extraLocations[].city",
+            "extraLocations[].lat",
+            "extraLocations[].lon",
+            "extraLocations[].locationName",
+            "extraLocations[].zoom",
+            "extraLocations[].sensors",
+            "extraLocations[].captureIntervalMs"
+          ]
+        }
       ]
     }
   ],

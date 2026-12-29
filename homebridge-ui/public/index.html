@@ -95,6 +95,9 @@
     <div class="box"><label class="t" id="l_name"></label><input type="text" id="name"></div>
     <div class="box"><label class="t" id="l_city"></label><select id="city"></select>
       <div id="custom" style="display:none;margin-top:8px;display:none;gap:8px"><input type="number" step="0.0001" id="lat" placeholder="lat"><input type="number" step="0.0001" id="lon" placeholder="lon" style="margin-top:6px"></div></div>
+    <div class="box"><label class="t" id="l_addr"></label>
+      <div style="display:flex;gap:8px;margin-top:6px"><input type="text" id="addr" style="flex:1" placeholder="Dizengoff 50, Tel Aviv"><button type="button" id="addrBtn" class="btn"></button></div>
+      <div class="hint" id="addrMsg"></div></div>
   </div>
 
   <h2 id="h_map"></h2>
@@ -105,6 +108,7 @@
       <div class="sw" style="margin-top:6px"><span id="l_mmark"></span><input type="checkbox" id="mMark"></div>
       <div class="hint" id="mapHint"></div></div>
     <div class="box" id="mapExtra"></div>
+    <div class="box" id="closeBox"></div>
   </div>
 
   <h2 id="h_look"></h2>
@@ -151,6 +155,7 @@
   var S = {
     en: {
       title: 'Windy Camera', map: 'Map style', mapNames: { windy: 'Windy (default)', satellite: 'Satellite photo', streets: 'Streets (OSM)', voyager: 'Colorful map', dark: 'Dark map', topo: 'Topographic' }, mradar: 'Show rain radar on the map', mcol: 'Radar colors', mmark: 'Mark my location', mapHint: 'Satellite / street / dark / topographic maps use free map tiles + RainViewer radar. “Windy” keeps the original Windy picture. Needs internet access to the tile servers.', preview: 'Live preview', tpl: 'Choose a template', loc: 'Location', look: 'Look & position', data: 'Image, weather & sensors',
+      addr: 'Search an address', addrBtn: 'Find', addrHint: 'Type any address (street, city). The exact point is saved as your location.', addrBusy: 'Searching…', addrNone: 'Address not found. Try adding the city name.', addrFail: 'Search failed. Check the internet connection.', addrOk: function (n) { return 'Location set: ' + n; },
       name: 'Camera name', city: 'City', custom: 'Custom (enter coordinates)', pos: 'Position on the image', layout: 'Layout', theme: 'Theme', scale: 'Size', days: 'Forecast days', hours: 'Next hours',
       icons: 'Weather icons', cityShow: 'Show city name', rainBadge: 'Show "raining now" badge', stamp: 'Show update time',
       quality: 'Radar image quality', aspect: 'Image shape (aspect ratio)', asp: { '16:9': '16:9 – fills the Home screen', '4:3': '4:3', '13:9': '13:9 – old size' }, aspHint: 'Use 16:9 to avoid black bars in the Home app.', customSize: function (w, h) { return 'Custom size in config: ' + w + '×' + h + ' – pick a shape to replace it.'; }, units: 'Units', srain: 'Rain sensor (raining now?)', stemp: 'Outdoor temperature sensor', shum: 'Outdoor humidity sensor', live: 'Live view (needs ffmpeg)',
@@ -164,6 +169,7 @@
     },
     he: {
       title: 'מצלמת Windy', map: 'סגנון מפה', mapNames: { windy: 'Windy (ברירת מחדל)', satellite: 'תמונת לוויין', streets: 'מפת רחובות (OSM)', voyager: 'מפה צבעונית', dark: 'מפה כהה', topo: 'טופוגרפית' }, mradar: 'הצג מכ״ם גשם על המפה', mcol: 'צבעי המכ״ם', mmark: 'סמן את המיקום שלי', mapHint: 'מפות לוויין / רחובות / כהה / טופוגרפית משתמשות באריחי מפה חינמיים + מכ״ם RainViewer. “Windy” משאיר את התמונה המקורית של Windy. נדרשת גישה לאינטרנט לשרתי המפות.', preview: 'תצוגה מקדימה', tpl: 'בחרו תבנית', loc: 'מיקום', look: 'מראה ומיקום', data: 'תמונה, מזג אוויר וחיישנים',
+      addr: 'חיפוש כתובת', addrBtn: 'חפש', addrHint: 'כתבו כתובת (רחוב ועיר). הנקודה המדויקת נשמרת כמיקום שלכם.', addrBusy: 'מחפש…', addrNone: 'הכתובת לא נמצאה. נסו להוסיף את שם העיר.', addrFail: 'החיפוש נכשל. בדקו את החיבור לאינטרנט.', addrOk: function (n) { return 'המיקום נקבע: ' + n; },
       name: 'שם המצלמה', city: 'עיר', custom: 'מותאם אישית (הזנת קואורדינטות)', pos: 'מיקום על התמונה', layout: 'תבנית פריסה', theme: 'ערכת נושא', scale: 'גודל', days: 'ימי תחזית', hours: 'שעות קדימה',
       icons: 'אייקוני מזג אוויר', cityShow: 'הצג שם עיר', rainBadge: 'הצג "יורד גשם"', stamp: 'הצג שעת עדכון',
       quality: 'איכות תמונת המכ״ם', aspect: 'צורת התמונה (יחס מידות)', asp: { '16:9': '16:9 – ממלא את מסך ההום', '4:3': '4:3', '13:9': '13:9 – הגודל הישן' }, aspHint: 'בחרו 16:9 כדי למנוע פסים שחורים באפליקציית הבית.', customSize: function (w, h) { return 'גודל מותאם בהגדרות: ' + w + '×' + h + ' – בחרו צורה כדי להחליף.'; }, units: 'יחידות', srain: 'חיישן גשם (יורד גשם עכשיו?)', stemp: 'חיישן טמפרטורה חיצונית', shum: 'חיישן לחות חיצונית', live: 'צפייה חיה (דורש ffmpeg)',
@@ -264,8 +270,10 @@
 
   var X = {
     en: { sens: 'More sensors', soon: 'Rain soon (next hour)', storm: 'Storm', windy: 'Strong wind', uv: 'High UV', confirm: 'Confirm rain with the radar', cNone: 'Off (weather model only)', cRadar: 'Model + radar', cOnly: 'Radar only', cHint: 'Fewer false rain alerts. If the radar cannot be read, the weather model is used.',
+      cu: 'Close-up camera', cuOn: 'Add a zoomed-in camera on the same place', cuHint: 'A second camera in Apple Home (pair it with the same PIN). Uses more CPU; more locations are in All settings.',
       mx: 'Map extras', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
     he: { sens: 'חיישנים נוספים', soon: 'גשם בקרוב (בשעה הקרובה)', storm: 'סערה', windy: 'רוח חזקה', uv: 'קרינת UV גבוהה', confirm: 'אישור גשם במכ״ם', cNone: 'כבוי (מודל מזג אוויר בלבד)', cRadar: 'מודל + מכ״ם', cOnly: 'מכ״ם בלבד', cHint: 'פחות התראות שווא. אם אי אפשר לקרוא את המכ״ם משתמשים במודל.',
+      cu: 'מצלמה קרובה', cuOn: 'הוסף מצלמה מוגדלת על אותו מקום', cuHint: 'מצלמה שנייה ב-Apple Home (מצמידים עם אותו PIN). צורכת עוד מעבד; מיקומים נוספים ב"כל ההגדרות".',
       mx: 'תוספות למפה', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
   };
   function togBox(host, title, items, hint) {
@@ -295,6 +303,7 @@
     sel.value = wc.rainConfirm || 'none'; sel.onchange = function () { cfg.weather = cfg.weather || {}; cfg.weather.rainConfirm = this.value; pushCfg(); };
     cb.appendChild(sel); var h = document.createElement('div'); h.className = 'hint'; h.textContent = x.cHint; cb.appendChild(h);
     srcSelect(cb, x.csrc, wc.radarSource, function (v) { cfg.weather = cfg.weather || {}; cfg.weather.radarSource = v; pushCfg(); });
+    togBox($('closeBox'), x.cu, [[x.cuOn, cfg.closeUp && cfg.closeUp.enabled, setIn('closeUp', 'enabled')]], x.cuHint);
     togBox($('mapExtra'), x.mx, [[x.clouds, mp.clouds, setIn('map', 'clouds')], [x.anim, mp.animation, setIn('map', 'animation')]], x.mxHint);
     srcSelect($('mapExtra'), x.rsrc, mp.radarSource, function (v) { cfg.map = cfg.map || {}; cfg.map.radarSource = v; pushCfg(); });
     togBox($('ovExtra'), x.ox, [[x.sun, o.showSun, function (v) { setOv('showSun', v); }], [x.wdir, o.showWindDir, function (v) { setOv('showWindDir', v); }], [x.uvs, o.showUv, function (v) { setOv('showUv', v); }], [x.auto, o.autoTheme, function (v) { setOv('autoTheme', v); }]]);
@@ -304,7 +313,7 @@
     var T = t(); var o = eff();
     document.documentElement.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
     $('title').textContent = T.title; $('h_preview').textContent = T.preview; $('h_tpl').textContent = T.tpl; $('h_loc').textContent = T.loc; $('h_look').textContent = T.look; $('h_data').textContent = T.data;
-    $('l_name').textContent = T.name; $('l_city').textContent = T.city; $('l_pos').textContent = T.pos; $('l_layout').textContent = T.layout; $('l_theme').textContent = T.theme;
+    $('l_addr').textContent = T.addr; $('addrBtn').textContent = T.addrBtn; if (!$('addrMsg').dataset.busy) $('addrMsg').textContent = T.addrHint; $('l_name').textContent = T.name; $('l_city').textContent = T.city; $('l_pos').textContent = T.pos; $('l_layout').textContent = T.layout; $('l_theme').textContent = T.theme;
     $('l_scale').textContent = T.scale; $('l_days').textContent = T.days; $('l_hours').textContent = T.hours;
     $('l_icons').textContent = T.icons; $('l_city_show').textContent = T.cityShow; $('l_rainbadge').textContent = T.rainBadge; $('l_stamp').textContent = T.stamp;
     $('l_quality').textContent = T.quality; $('l_units').textContent = T.units; $('l_srain').textContent = T.srain; $('l_stemp').textContent = T.stemp; $('l_shum').textContent = T.shum; $('l_live').textContent = T.live;
@@ -361,6 +370,22 @@
   function bind() {
     $('name').oninput = function () { cfg.name = this.value; pushCfg(); };
     $('city').onchange = function () { cfg.city = this.value; sync(); pushCfg(); };
+    $('addrBtn').onclick = function () {
+      var q = $('addr').value.trim(); var T = t(); var msg = $('addrMsg'); if (!q) return;
+      msg.dataset.busy = '1'; msg.textContent = T.addrBusy;
+      fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=' + lang + '&q=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (a) {
+          delete msg.dataset.busy;
+          if (!a || !a.length) { msg.textContent = T.addrNone; return; }
+          var lat = parseFloat(a[0].lat), lon = parseFloat(a[0].lon);
+          if (!isFinite(lat) || !isFinite(lon)) { msg.textContent = T.addrNone; return; }
+          cfg.city = CUSTOM; cfg.lat = Math.round(lat * 1e5) / 1e5; cfg.lon = Math.round(lon * 1e5) / 1e5;
+          cfg.locationName = String(a[0].name || q).slice(0, 60);
+          sync(); pushCfg(); $('addrMsg').dataset.busy = '1'; $('addrMsg').textContent = T.addrOk(a[0].display_name.split(',').slice(0, 3).join(',')); delete $('addrMsg').dataset.busy;
+        })
+        .catch(function () { delete msg.dataset.busy; msg.textContent = T.addrFail; });
+    };
     $('lat').oninput = function () { cfg.lat = parseFloat(this.value); pushCfg(); };
     $('lon').oninput = function () { cfg.lon = parseFloat(this.value); pushCfg(); };
     $('scale').oninput = function () { setOv('scale', parseFloat(this.value)); };

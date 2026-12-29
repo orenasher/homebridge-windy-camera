@@ -187,6 +187,13 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Overlay extras** (`overlay.*`): `showSun` (sunrise/sunset), `showWindDir` (wind arrow), `showUv`, `autoTheme` (light theme turns dark at night).
 
+## New in 2.8 (everything is OFF by default)
+
+- **Address search.** In the settings screen, type any address (street and city) and press *Find*: the exact point is saved as your location. Note that the radar picture itself is about 600 m per pixel, so an address is as exact as the data allows.
+- **Close-up camera.** Turn on `closeUp.enabled` (designer screen: *Close-up camera*) for a second, zoomed-in camera on the same place. Pair it in Apple Home like the main camera (same PIN). It takes extra CPU; raise `closeUp.captureIntervalMs` if your Raspberry Pi is busy.
+- **Extra locations (up to 3).** `extraLocations` in *All settings*: each one is its own camera and (optionally) its own rain / temperature sensors, for example another city or a family member's home.
+- About 80 Israeli cities in the city list.
+
 ## How it works
 
 Every `captureIntervalMs` the plugin opens Windy's embedded map in headless Chromium, draws the weather card on top and saves one JPEG. HomeKit snapshots and the live view (ffmpeg → SRTP) serve that image. Weather comes from [Open-Meteo](https://open-meteo.com/). The plugin has no startup hooks and touches no files outside the Homebridge storage folder (`windy-camera/rain.jpg`).
@@ -302,6 +309,13 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **עננים (לוויין אינפרא‑אדום)** - `map.clouds: true`, `map.cloudsOpacity`. רק בסגנונות שאינם Windy.
 
 **תוספות לשכבת המידע** (`overlay.*`): `showSun` (זריחה/שקיעה), `showWindDir` (חץ כיוון רוח), `showUv`, `autoTheme` (ערכת נושא בהירה הופכת כהה בלילה).
+
+## חדש בגרסה 2.8 (הכול כבוי כברירת מחדל)
+
+- **חיפוש כתובת.** במסך ההגדרות כותבים כל כתובת (רחוב ועיר) ולוחצים *חפש*: הנקודה המדויקת נשמרת כמיקום. שימו לב שתמונת המכ״ם עצמה היא בערך 600 מטר לפיקסל, כך שהכתובת מדויקת כמו שהנתונים מאפשרים.
+- **מצלמה קרובה.** מפעילים `closeUp.enabled` (במסך המעצב: *מצלמה קרובה*) לקבלת מצלמה שנייה, מוגדלת, על אותו מקום. מצמידים ב‑Apple Home כמו המצלמה הראשית (אותו PIN). היא צורכת עוד מעבד; הגדילו את `closeUp.captureIntervalMs` אם ה‑Raspberry Pi עמוס.
+- **מיקומים נוספים (עד 3).** `extraLocations` ב"כל ההגדרות": כל אחד הוא מצלמה נפרדת ואפשר גם חיישני גשם / טמפרטורה משלו, למשל עיר אחרת או בית של בן משפחה.
+- כ‑80 ערים בישראל ברשימת הערים.
 
 ## שדרוג מגרסה 1.x
 

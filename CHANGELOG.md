@@ -1,5 +1,16 @@
 # Changelog · מה חדש
 
+## 2.8.0
+
+- 🔎 **Address search** in the settings screen: type any address and press *Find*, and the exact point is saved as your location.
+- 🔭 **Close-up camera:** a second, zoomed-in camera on the same place (`closeUp.enabled`, also in the designer screen). Off by default.
+- 📍 **Extra locations (up to 3):** `extraLocations` in All settings. Each location is its own camera and, if you want, its own sensors. Off by default.
+- ℹ️ Each extra camera is paired separately in Apple Home (same PIN) and uses CPU for its own pictures. Nothing changes unless you turn them on.
+- 🔎 **חיפוש כתובת** במסך ההגדרות: כותבים כל כתובת ולוחצים *חפש*, והנקודה המדויקת נשמרת כמיקום.
+- 🔭 **מצלמה קרובה:** מצלמה שנייה, מוגדלת, על אותו מקום (`closeUp.enabled`, וגם במסך המעצב). כבויה כברירת מחדל.
+- 📍 **מיקומים נוספים (עד 3):** `extraLocations` ב"כל ההגדרות". כל מיקום הוא מצלמה נפרדת ואם רוצים גם חיישנים משלו. כבוי כברירת מחדל.
+- ℹ️ כל מצלמה נוספת מוצמדת בנפרד ב‑Apple Home (אותו PIN) וצורכת מעבד לתמונות שלה. שום דבר לא משתנה אם לא מפעילים.
+
 ## 2.7.1
 
 - 🎨 **New icon.** A radar with rings, a sweep and green/yellow/orange rain echoes behind a rain cloud, so it is clear at a glance that this is a rain radar.

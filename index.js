@@ -9,6 +9,7 @@ const { radarHit } = require('./lib/radarcheck');
 const { imsHit } = require('./lib/ims');
 const { WindyCameraDelegate } = require('./lib/camera');
 const { t } = require('./lib/i18n');
+const { CUSTOM_CITY_LABEL } = require('./lib/cities');
 
 const PLUGIN_NAME = 'homebridge-windy-camera';
 const PLATFORM_NAME = 'WindyCamera';
@@ -18,9 +19,10 @@ const PLACEHOLDER_JPEG = Buffer.from(
   '/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABNAAEBAAAAAAAAAAAAAAAAAAAABwEBAQEAAAAAAAAAAAAAAAAAAAMEEAEAAAAAAAAAAAAAAAAAAAAAEQEAAAAAAAAAAAAAAAAAAAAA/8AAEQgA3AFAAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8Ak4DWgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//9k=',
   'base64');
 
-class WindyCameraPlatform {
-  constructor(log, config, api) {
-    this.log = log;
+class LocationInstance {
+  constructor(log, config, api, opts) {
+    this.opts = opts || {};
+    this.log = this.opts.label ? prefixLog(log, this.opts.label) : log;
     this.api = api;
     this.hap = api.hap;
     this.cfg = normalize(config);
@@ -33,8 +35,9 @@ class WindyCameraPlatform {
 
     const base = path.join(api.user.storagePath(), 'windy-camera');
     // A relative image path is kept inside the Homebridge storage folder.
-    const custom = this.cfg.imagePath;
-    this.imagePath = !custom ? path.join(base, 'rain.jpg')
+    const custom = this.opts.folder ? '' : this.cfg.imagePath;
+    this.imagePath = this.opts.folder ? path.join(base, this.opts.folder, 'rain.jpg')
+      : !custom ? path.join(base, 'rain.jpg')
       : path.isAbsolute(custom) ? custom : path.join(api.user.storagePath(), custom);
     this.tr = (k, a) => t(this.cfg.language, k, a);
     this.cfg.notes.forEach((n) => this.log.warn(this.tr(n)));
@@ -47,6 +50,7 @@ class WindyCameraPlatform {
 
     this.uuidCamera = this.hap.uuid.generate(`${PLUGIN_NAME}:camera:${this.cfg.name}`);
     this.uuidSensors = this.hap.uuid.generate(`${PLUGIN_NAME}:sensors:${this.cfg.name}`);
+    this.uuids = [this.uuidCamera, this.uuidSensors];
     this.anim = { time: 0 };
     this.delegate = new WindyCameraDelegate(this.hap, this.log, this.cfg, () => this.currentImage(), () => this.framesInfo());
 
@@ -135,7 +139,7 @@ class WindyCameraPlatform {
 
   setupSensors() {
     const s = this.cfg.sensors;
-    const want = s.rain || s.temperature || s.humidity || s.rainSoon || s.storm || s.windy || s.uvHigh;
+    const want = !this.opts.noSensors && ( s.rain || s.temperature || s.humidity || s.rainSoon || s.storm || s.windy || s.uvHigh);
     const cached = this.cachedAccessories.get(this.uuidSensors);
     if (!want) {
       if (cached) this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [cached]);
@@ -311,7 +315,76 @@ class WindyCameraPlatform {
   }
 }
 
+// Logger wrapper that tags every line of an extra location / close-up camera.
+function prefixLog(log, label) {
+  const wrap = (fn) => (...a) => { if (typeof a[0] === 'string') a[0] = `[${label}] ${a[0]}`; else a.unshift(`[${label}]`); return fn.apply(log, a); };
+  const f = wrap(log.info ? log.info.bind(log) : log);
+  f.info = wrap(log.info.bind(log)); f.warn = wrap(log.warn.bind(log)); f.error = wrap(log.error.bind(log)); f.debug = log.debug ? wrap(log.debug.bind(log)) : f.info;
+  return f;
+}
+
+const MAX_EXTRA = 3;
+const num = (v, d, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+
+// The platform: the main location plus (optionally) a close-up camera and up to 3 extra locations.
+// Every one of them is a LocationInstance with its own camera, picture folder and (extra locations only) sensors.
+class WindyCameraPlatform {
+  constructor(log, config, api) {
+    this.api = api;
+    this.instances = [];
+    const raw = config || {};
+    const base = Object.assign({}, raw);
+    delete base.closeUp; delete base.extraLocations;
+    const main = new LocationInstance(log, base, api, {});
+    this.instances.push(main);
+    if (!api.hap || !api.hap.CameraController) return;
+
+    const z = (main.cfg.windy && main.cfg.windy.zoom) || 9;
+    const cu = raw.closeUp || {};
+    if (cu.enabled) {
+      const he = main.cfg.language === 'he';
+      const c = Object.assign({}, base, {
+        name: cu.name || (base.name || 'Rain Radar') + (he ? ' – קרוב' : ' – Close-up'),
+        zoom: Math.round(num(cu.zoom, Math.min(12, z + 3), 3, 12)),
+        captureIntervalMs: Math.round(num(cu.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000)),
+      });
+      this.instances.push(new LocationInstance(log, c, api, { folder: 'closeup', label: he ? 'קרוב' : 'Close-up', noSensors: true }));
+    }
+    (Array.isArray(raw.extraLocations) ? raw.extraLocations : []).slice(0, MAX_EXTRA).forEach((loc, i) => {
+      if (!loc || typeof loc !== 'object') return;
+      const c = Object.assign({}, base, loc, {
+        name: loc.name || `${base.name || 'Rain Radar'} ${i + 2}`,
+        city: loc.city || CUSTOM_CITY_LABEL, lat: loc.lat, lon: loc.lon, locationName: loc.locationName,
+      });
+      if (!loc.city && !(Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lon)))) {
+        log.warn(`[${c.name}] extra location needs a city or lat/lon - skipped / למיקום הנוסף חסרה עיר או קואורדינטות - מדלג`);
+        return;
+      }
+      c.zoom = Math.round(num(loc.zoom, z, 3, 12));
+      c.captureIntervalMs = Math.round(num(loc.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000));
+      if (loc.sensors === false) c.sensors = { rain: false, temperature: false, humidity: false };
+      this.instances.push(new LocationInstance(log, c, api, { folder: 'loc' + (i + 2), label: c.name }));
+    });
+    api.on('didFinishLaunching', () => this.cleanup());
+  }
+
+  // Cached accessories go to the instance that owns their UUID; leftovers (a removed location) are unregistered.
+  configureAccessory(accessory) {
+    const owner = this.instances.find((i) => i.uuids && i.uuids.includes(accessory.UUID));
+    if (owner) owner.configureAccessory(accessory);
+    else (this.orphans = this.orphans || []).push(accessory);
+  }
+
+  cleanup() {
+    if (this.orphans && this.orphans.length) {
+      this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, this.orphans);
+      this.orphans = [];
+    }
+  }
+}
+
 module.exports = (api) => {
   api.registerPlatform(PLATFORM_NAME, WindyCameraPlatform);
 };
 module.exports.WindyCameraPlatform = WindyCameraPlatform;
+module.exports.LocationInstance = LocationInstance;
