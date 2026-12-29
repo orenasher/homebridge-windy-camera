@@ -1,11 +1,16 @@
 # Changelog · מה חדש
 
-## 2.10.2
+## 2.10.3
 
 - ✏️ **Rename every sensor.** New *Sensor names* box in the settings screen: rain, temperature, humidity, rain soon, storm, strong wind and high UV. Leave a field empty for the default name. (The same names can also be set in All settings.)
 - 🏷️ Sensors of the close-up camera and of extra locations now carry the camera name after a dash (for example *Raining – Close-up*), so they can never be mixed up with the main ones.
 - ✏️ **שינוי שם לכל חיישן.** תיבה חדשה *שמות החיישנים* במסך ההגדרות: גשם, טמפרטורה, לחות, גשם בקרוב, סערה, רוח חזקה ו‑UV גבוה. שדה ריק = שם ברירת המחדל. (אפשר גם ב"כל ההגדרות".)
 - 🏷️ חיישנים של המצלמה הקרובה ושל מיקומים נוספים מקבלים עכשיו את שם המצלמה אחרי מקף (למשל *יורד גשם – קרוב*), כך שלא יתבלבלו עם החיישנים הראשיים.
+
+## 2.10.2
+
+- 📢 **A bigger WhatsApp channel banner** – the **Apple Home Israel WhatsApp channel** is now big at the very top of the settings screen and the guide, and every link has its network's own logo: WhatsApp, Facebook, Telegram, Instagram and TikTok. Nothing changes in how the plugin works.
+- 📢 **באנר גדול לערוץ הוואטסאפ** – **ערוץ הוואטסאפ של בית חכם – Apple Home Israel** מופיע עכשיו בגדול בראש מסך ההגדרות והמדריך, וליד כל קישור יש את הסמל של הרשת: וואטסאפ, פייסבוק, טלגרם, אינסטגרם וטיקטוק. בפעולת הפלאגין לא השתנה כלום.
 
 ## 2.10.1
 
