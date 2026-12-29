@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 2.7.1
+
+- 🎨 **New icon.** A radar with rings, a sweep and green/yellow/orange rain echoes behind a rain cloud, so it is clear at a glance that this is a rain radar.
+- 🎨 **אייקון חדש.** מכ״ם עם טבעות, קרן סריקה והדי גשם בירוק/צהוב/כתום מאחורי ענן גשם, כך שרואים מיד שזה מכ״ם גשם.
+
 ## 2.7.0
 
 - ✅ **Many more cities.** The city list now has about 80 Israeli cities and towns (all the big cities plus the north, south, centre, Sharon and Judea areas). Anything not on the list still works with "custom" + latitude/longitude.
