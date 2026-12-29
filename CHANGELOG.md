@@ -1,5 +1,12 @@
 # Changelog · מה חדש
 
+## 2.10.2
+
+- ✏️ **Rename every sensor.** New *Sensor names* box in the settings screen: rain, temperature, humidity, rain soon, storm, strong wind and high UV. Leave a field empty for the default name. (The same names can also be set in All settings.)
+- 🏷️ Sensors of the close-up camera and of extra locations now carry the camera name after a dash (for example *Raining – Close-up*), so they can never be mixed up with the main ones.
+- ✏️ **שינוי שם לכל חיישן.** תיבה חדשה *שמות החיישנים* במסך ההגדרות: גשם, טמפרטורה, לחות, גשם בקרוב, סערה, רוח חזקה ו‑UV גבוה. שדה ריק = שם ברירת המחדל. (אפשר גם ב"כל ההגדרות".)
+- 🏷️ חיישנים של המצלמה הקרובה ושל מיקומים נוספים מקבלים עכשיו את שם המצלמה אחרי מקף (למשל *יורד גשם – קרוב*), כך שלא יתבלבלו עם החיישנים הראשיים.
+
 ## 2.10.1
 
 - 📢 **Community links:** the Apple Home Israel Instagram page and TikTok account were added next to the WhatsApp channel, WhatsApp community, Facebook group/page and Telegram, in the settings screen, the guide and the release notes. Nothing else changes.

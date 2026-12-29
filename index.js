@@ -157,6 +157,7 @@ class LocationInstance {
     };
     const wanted = new Set();
     const ensure = (type, name, subtype) => {
+      if (this.opts.label) name = `${name} – ${this.opts.label}`; // extra cameras: keep their sensors apart from the main ones
       wanted.add(subtype);
       let svc = acc.getServiceById(type, subtype);
       if (!svc) svc = acc.addService(type, name, subtype);

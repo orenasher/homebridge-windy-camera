@@ -206,6 +206,7 @@ Turn on only what you want, in the settings screen or JSON.
 - **Close-up camera.** Turn on `closeUp.enabled` (designer screen: *Close-up camera*) for a second, zoomed-in camera on the same place. Pair it in Apple Home like the main camera (same PIN). It takes extra CPU; raise `closeUp.captureIntervalMs` if your Raspberry Pi is busy.
 - **Extra locations (up to 3).** `extraLocations` in *All settings*: each one is its own camera and (optionally) its own rain / temperature sensors, for example another city or a family member's home.
 - About 80 Israeli cities in the city list.
+- **Sensor names.** Every sensor can be renamed (`sensors.rainName`, `temperatureName`, `humidityName`, `rainSoonName`, `stormName`, `windyName`, `uvHighName`), also from the *Sensor names* box in the settings screen. Sensors of the close-up camera and extra locations get the camera name after a dash.
 
 ## How it works
 
@@ -340,6 +341,7 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 - **מצלמה קרובה.** מפעילים `closeUp.enabled` (במסך המעצב: *מצלמה קרובה*) לקבלת מצלמה שנייה, מוגדלת, על אותו מקום. מצמידים ב‑Apple Home כמו המצלמה הראשית (אותו PIN). היא צורכת עוד מעבד; הגדילו את `closeUp.captureIntervalMs` אם ה‑Raspberry Pi עמוס.
 - **מיקומים נוספים (עד 3).** `extraLocations` ב"כל ההגדרות": כל אחד הוא מצלמה נפרדת ואפשר גם חיישני גשם / טמפרטורה משלו, למשל עיר אחרת או בית של בן משפחה.
 - כ‑80 ערים בישראל ברשימת הערים.
+- **שמות חיישנים.** אפשר לשנות שם לכל חיישן (`sensors.rainName`, `temperatureName`, `humidityName`, `rainSoonName`, `stormName`, `windyName`, `uvHighName`), גם מהתיבה *שמות החיישנים* במסך ההגדרות. חיישנים של המצלמה הקרובה ושל מיקומים נוספים מקבלים את שם המצלמה אחרי מקף.
 
 ## שדרוג מגרסה 1.x
 
