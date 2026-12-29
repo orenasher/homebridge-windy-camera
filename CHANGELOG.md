@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 2.8.1
+
+- 🏷️ **New name: "Rain & Weather Radar Israel".** The plugin shows an Israeli weather forecast and radar, so the name now says so. Nothing else changes: the package name `homebridge-windy-camera`, your settings and your cameras stay the same.
+- 🏷️ **שם חדש: "Rain & Weather Radar Israel".** הפלאגין מציג תחזית ומכ״ם של ישראל, ולכן השם אומר את זה עכשיו. שום דבר אחר לא משתנה: שם החבילה `homebridge-windy-camera`, ההגדרות והמצלמות שלכם נשארים אותו דבר.
+
 ## 2.8.0
 
 - 🔎 **Address search** in the settings screen: type any address and press *Find*, and the exact point is saved as your location.
