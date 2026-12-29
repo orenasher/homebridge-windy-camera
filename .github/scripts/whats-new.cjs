@@ -40,6 +40,8 @@ function bullets(body) {
 const FBG = 'https://www.facebook.com/share/g/1DbzBW7MWB/';
 const FBP = 'https://www.facebook.com/share/18DkzAx47R/';
 const TG = 'https://t.me/homekitisrael';
+const IG = 'https://www.instagram.com/homekitisrael';
+const TT = 'https://www.tiktok.com/@homekitisrael';
 const FOOTER = [
   '',
   '---',
@@ -50,7 +52,7 @@ const FOOTER = [
   '',
   'New plugins, updates and smart-home tips – first on the channel · פלאגינים חדשים, עדכונים וטיפים – קודם כל בערוץ',
   '',
-  `👥 [WhatsApp community · קהילה](${COMM}) · 👍 [Facebook group · קבוצה](${FBG}) · 📘 [Facebook page · דף](${FBP}) · ✈️ [Telegram · טלגרם](${TG})`,
+  `👥 [WhatsApp community · קהילה](${COMM}) · 👍 [Facebook group · קבוצה](${FBG}) · 📘 [Facebook page · דף](${FBP}) · ✈️ [Telegram · טלגרם](${TG}) · 📸 [Instagram · אינסטגרם](${IG}) · 🎵 [TikTok · טיקטוק](${TT})`,
   '',
 ].join('\n');
 const notesBody = current && current.version === version ? current.body : `Version ${version}`;

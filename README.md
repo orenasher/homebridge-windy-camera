@@ -26,8 +26,10 @@ No other plugin (no camera-ui), no external script, no manual files. Install it,
 <a href="https://www.facebook.com/share/g/1DbzBW7MWB/"><img alt="Facebook group" src="https://img.shields.io/badge/Facebook%20group-1877F2?style=for-the-badge&logo=facebook&logoColor=white"></a>
 <a href="https://www.facebook.com/share/18DkzAx47R/"><img alt="Facebook page" src="https://img.shields.io/badge/Facebook%20page-0866FF?style=for-the-badge&logo=facebook&logoColor=white"></a>
 <a href="https://t.me/homekitisrael"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
+<a href="https://www.instagram.com/homekitisrael"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"></a>
+<a href="https://www.tiktok.com/@homekitisrael"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white"></a>
 
-<sub>👥 קהילה בוואטסאפ · 👍 קבוצה בפייסבוק · 📘 דף בפייסבוק · ✈️ טלגרם</sub>
+<sub>👥 קהילה בוואטסאפ · 👍 קבוצה בפייסבוק · 📘 דף בפייסבוק · ✈️ טלגרם · 📸 אינסטגרם · 🎵 טיקטוק</sub>
 
 </div>
 <!-- community-links:end -->
@@ -378,6 +380,8 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 | 👍 | Facebook group – Apple HomeKit Israel | [Join](https://www.facebook.com/share/g/1DbzBW7MWB/) |
 | 📘 | Facebook page | [Like](https://www.facebook.com/share/18DkzAx47R/) |
 | ✈️ | Telegram channel | [Join](https://t.me/homekitisrael) |
+| 📸 | Instagram | [Follow](https://www.instagram.com/homekitisrael) |
+| 🎵 | TikTok | [Follow](https://www.tiktok.com/@homekitisrael) |
 
 **עברית** – הצטרפו ל‑**בית חכם – Apple Home Israel**, קהילת הבית החכם של אפל בישראל. הדרך הכי טובה להתעדכן היא **ערוץ הוואטסאפ**: פלאגינים חדשים, עדכונים וטיפים מתפרסמים שם קודם.
 
@@ -388,4 +392,6 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 | 👍 | הקבוצה בפייסבוק – Apple HomeKit ישראל | [הצטרפו](https://www.facebook.com/share/g/1DbzBW7MWB/) |
 | 📘 | הדף בפייסבוק | [לייק](https://www.facebook.com/share/18DkzAx47R/) |
 | ✈️ | ערוץ הטלגרם | [הצטרפו](https://t.me/homekitisrael) |
+| 📸 | אינסטגרם | [עקבו](https://www.instagram.com/homekitisrael) |
+| 🎵 | טיקטוק | [עקבו](https://www.tiktok.com/@homekitisrael) |
 <!-- community-links-footer:end -->

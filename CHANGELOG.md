@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 2.10.1
+
+- 📢 **Community links:** the Apple Home Israel Instagram page and TikTok account were added next to the WhatsApp channel, WhatsApp community, Facebook group/page and Telegram, in the settings screen, the guide and the release notes. Nothing else changes.
+- 📢 **קישורי קהילה:** הוספנו את האינסטגרם והטיקטוק של בית חכם – Apple Home Israel ליד ערוץ הוואטסאפ, קהילת הוואטסאפ, קבוצת ודף הפייסבוק והטלגרם, במסך ההגדרות, במדריך ובהערות הגרסה. שום דבר אחר לא משתנה.
+
 ## 2.10.0
 
 - 📍 **Address search for every extra location.** In the designer screen, under *Extra locations (up to 3)*, add a location, type its address and press *Find*. Its camera and sensors use that exact point. Off by default (no extra locations until you add one).

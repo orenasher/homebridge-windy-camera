@@ -9,6 +9,8 @@ Every update of this plugin keeps the Apple Home Israel community promo. Never r
 - Facebook group (Apple HomeKit Israel): https://www.facebook.com/share/g/1DbzBW7MWB/
 - Facebook page: https://www.facebook.com/share/18DkzAx47R/
 - Telegram: https://t.me/homekitisrael
+- Instagram: https://www.instagram.com/homekitisrael
+- TikTok: https://www.tiktok.com/@homekitisrael
 
 Where it lives (texts in `.github/scripts/promo.json`):
 - README.md (and README.he.md): `<!-- community-links:start -->` banner and `<!-- community-links-footer:start -->` section, plus the "📢 Stay updated / רוצים להתעדכן?" line at the end of the install steps.
