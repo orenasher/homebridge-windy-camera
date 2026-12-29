@@ -1,5 +1,18 @@
 # Changelog · מה חדש
 
+## 2.11.0
+
+- 🎯 **Fewer missed showers.** Three new options, all **off by default** (existing setups do not change):
+  - `weather.radarSource: "map"` – confirm rain with **the same radar as the picture** (so what you see is what is checked). Also in the designer: *Radar for confirmation → Same radar as the picture*.
+  - `weather.lightRainMm` – with *Model + radar*, count rain when the weather model reports at least this many mm even though the radar shows no echo (the radar often misses drizzle). Try `0.2`.
+  - `weather.fastRefresh` (+ `fastRefreshMinutes`, default 3) – while rain is reported, refresh the weather and sensors every few minutes instead of every 10.
+- 💡 All three are in the designer under *Confirm rain with the radar*.
+- 🎯 **פחות פספוסי ממטרים.** שלוש אפשרויות חדשות, כולן **כבויות כברירת מחדל** (התקנות קיימות לא משתנות):
+  - `weather.radarSource: "map"` – אישור גשם לפי **אותו מכ״ם כמו התמונה**, כך שמה שרואים הוא מה שנבדק. זמין גם במעצב: *מכ״ם לאישור ← אותו מכ״ם כמו התמונה*.
+  - `weather.lightRainMm` – עם *מודל + מכ״ם*, גשם נספר גם בלי הד במכ״ם אם מודל מזג האוויר מדווח לפחות על כמות זו במ״מ (המכ״ם מפספס טפטוף). מומלץ לנסות `0.2`.
+  - `weather.fastRefresh` (ועוד `fastRefreshMinutes`, ברירת מחדל 3) – בזמן גשם, מזג האוויר והחיישנים מתרעננים כל כמה דקות במקום כל 10.
+- 💡 שלושתן במעצב תחת *אישור גשם במכ״ם*.
+
 ## 2.10.3
 
 - ✏️ **Rename every sensor.** New *Sensor names* box in the settings screen: rain, temperature, humidity, rain soon, storm, strong wind and high UV. Leave a field empty for the default name. (The same names can also be set in All settings.)

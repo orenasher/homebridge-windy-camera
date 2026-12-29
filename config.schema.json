@@ -847,10 +847,43 @@
                 "enum": [
                   "ims"
                 ]
+              },
+              {
+                "title": "Same radar as the picture / אותו מכ״ם כמו התמונה",
+                "enum": [
+                  "map"
+                ]
               }
             ],
             "condition": {
               "functionBody": "return model.weather && model.weather.rainConfirm && model.weather.rainConfirm !== 'none';"
+            }
+          },
+          "lightRainMm": {
+            "title": "Light rain without a radar echo (mm, 0 = off) / גשם קל גם בלי הד במכ״ם",
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "description": "With 'Model AND radar', rain is also counted when the weather model reports at least this many mm even though the radar shows no echo (the radar often misses drizzle). 0 = off. Try 0.2. / עם 'מודל וגם מכ״ם', גשם נספר גם בלי הד אם המודל מדווח לפחות על כמות זו (המכ״ם מפספס טפטוף). 0 = כבוי.",
+            "condition": {
+              "functionBody": "return model.weather && model.weather.rainConfirm === 'radar';"
+            }
+          },
+          "fastRefresh": {
+            "title": "Faster refresh while it rains / רענון מהיר בזמן גשם",
+            "type": "boolean",
+            "default": false,
+            "description": "While rain is reported (model or radar), the weather and sensors refresh every few minutes instead of the normal interval. / בזמן גשם מרעננים כל כמה דקות במקום הקצב הרגיל."
+          },
+          "fastRefreshMinutes": {
+            "title": "Fast refresh every N minutes (1-5) / רענון מהיר כל N דקות",
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 5,
+            "condition": {
+              "functionBody": "return model.weather && model.weather.fastRefresh === true;"
             }
           },
           "radarRadiusPx": {
@@ -2375,6 +2408,9 @@
         "weather.rainConfirmReadings",
         "weather.rainConfirm",
         "weather.radarSource",
+        "weather.lightRainMm",
+        "weather.fastRefresh",
+        "weather.fastRefreshMinutes",
         "weather.radarRadiusPx",
         "weather.radarFrames",
         "weather.rainHoldReadings",

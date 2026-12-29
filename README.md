@@ -177,6 +177,8 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Scattered showers (sensor flickers or misses rain):** set `weather.radarFrames` to 2-3 (rain counts if any of the newest radar pictures shows an echo near you) and `weather.rainHoldReadings` to 2-3 (the sensor turns off only after that many dry readings in a row, 10 min each). The log line shows `radar echo=true/false` so you can see what the radar said.
 
+**Missed showers / the radar says dry but it rains:** (all off by default) set `weather.radarSource` to `map` to check the same radar you see in the picture; set `weather.lightRainMm` (try `0.2`, needs `rainConfirm: radar`) to count rain when the weather model reports that many mm even without a radar echo; turn on `weather.fastRefresh` to refresh every `weather.fastRefreshMinutes` (default 3) instead of every 10 minutes while it rains.
+
 **Israeli radar:** set `map.radarSource` to `ims` to draw the Israel Meteorological Service radar (sharper over Israel, every 5 minutes) instead of RainViewer, and `weather.radarSource` to `ims` to use it for rain confirmation. Needs a non-Windy map style for the picture.
 
 **Backup weather source** - `weather.fallback`: `metno` (default; if Open-Meteo is down the plugin uses MET Norway) or `none`.
@@ -311,6 +313,8 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **אישור גשם במכ״ם** - `weather.rainConfirm`: `none` (ברירת מחדל), `radar` (גשם רק אם מודל מזג האוויר **וגם** ההד במכ״ם במיקום שלכם מסכימים - פחות התראות שווא), `radarOnly` (רק מכ״ם). כוונון: `weather.radarRadiusPx` (ברירת מחדל 2). אם אי אפשר לקרוא את המכ״ם משתמשים במודל.
 
 **ממטרים מפוזרים (החיישן מהבהב או מפספס):** הגדירו `weather.radarFrames` ל‑2-3 (גשם נספר אם באחת מתמונות המכ״ם האחרונות יש הד לידכם) ו‑`weather.rainHoldReadings` ל‑2-3 (החיישן יכבה רק אחרי כמה קריאות יבשות ברצף, 10 דק׳ כל אחת). שורת הלוג מציגה `הד מכ״ם=true/false` כדי לראות מה המכ״ם אמר.
+
+**פספוס ממטרים / המכ״ם יבש ובפועל יורד גשם:** (הכול כבוי כברירת מחדל) הגדירו `weather.radarSource` ל‑`map` כדי לבדוק את אותו מכ״ם שרואים בתמונה; הגדירו `weather.lightRainMm` (מומלץ `0.2`, דורש `rainConfirm: radar`) כדי לספור גשם כשהמודל מדווח על כמות כזו גם בלי הד במכ״ם; הפעילו `weather.fastRefresh` כדי לרענן כל `weather.fastRefreshMinutes` (ברירת מחדל 3) במקום כל 10 דקות בזמן גשם.
 
 **המכ״ם הישראלי:** הגדירו `map.radarSource` ל‑`ims` כדי לצייר את מכ״ם השירות המטאורולוגי הישראלי (חד יותר מעל ישראל, כל 5 דקות) במקום RainViewer, ו‑`weather.radarSource` ל‑`ims` כדי להשתמש בו לאישור גשם. התמונה דורשת סגנון מפה שאינו Windy.
 

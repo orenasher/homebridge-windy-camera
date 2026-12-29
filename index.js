@@ -100,7 +100,7 @@ class LocationInstance {
 
     if (this.cfg.weather.enabled) {
       this.refreshWeather().finally(() => this.scheduleCapture(500));
-      this.timers.push(setInterval(() => this.refreshWeather(), this.cfg.weather.refreshMinutes * 60 * 1000));
+      this.scheduleWeather();
     } else {
       this.scheduleCapture(500);
     }
@@ -227,6 +227,16 @@ class LocationInstance {
   }
 
   // ---------- weather + capture ----------
+  // Next weather refresh: the normal interval, or (weather.fastRefresh) every few minutes while it rains / the model reports rain.
+  scheduleWeather() {
+    if (this.stopped) return;
+    const w = this.cfg.weather;
+    const active = w.fastRefresh && this.weatherActive;
+    const mins = active ? w.fastRefreshMinutes : w.refreshMinutes;
+    clearTimeout(this.weatherTimer);
+    this.weatherTimer = setTimeout(async () => { await this.refreshWeather(); this.scheduleWeather(); }, mins * 60 * 1000);
+  }
+
   async refreshWeather() {
     try {
       this.weather = await fetchWeather(this.cfg.lat, this.cfg.lon, this.cfg.weather, this.weather && this.weather.timezone);
@@ -235,6 +245,8 @@ class LocationInstance {
       if (!this.weather.fellBack) this.fallbackWarned = false;
       // optional confirmation against the real radar (RainViewer): is there an echo near the location?
       let raw = !!c.raining;
+      const modelRain = raw;
+      const mm = Math.max(c.precipitation || 0, c.rain || 0, c.showers || 0);
       const mode = this.cfg.weather.rainConfirm;
       if (mode !== 'none') {
         const r = this.cfg.weather.radarSource === 'ims'
@@ -242,6 +254,9 @@ class LocationInstance {
           : await radarHit(this.cfg.lat, this.cfg.lon, this.cfg.weather.radarRadiusPx, undefined, this.cfg.weather.radarFrames);
         if (r) {
           raw = mode === 'radarOnly' ? r.hit : (raw && r.hit);
+          // light rain the radar cannot see: the model reports at least lightRainMm, so it counts without an echo
+          const lm = this.cfg.weather.lightRainMm;
+          if (!raw && mode === 'radar' && lm > 0 && modelRain && mm >= lm) raw = true;
           c.radarHit = r.hit;
           this.radarCheckWarned = false;
           if (this.cfg.debug) this.log.info(this.tr('radarCheck', { h: r.hit, t: r.frameTime, r: raw }));
@@ -253,6 +268,7 @@ class LocationInstance {
       this.dryStreak = raw ? 0 : (this.dryStreak || 0) + 1;
       if (raw && this.rainStreak >= (this.cfg.weather.rainConfirmReadings || 1)) this.rainOn = true;
       else if (!raw && this.dryStreak >= (this.cfg.weather.rainHoldReadings || 1)) this.rainOn = false;
+      this.weatherActive = !!(raw || this.rainOn || modelRain || mm > 0 || c.radarHit);
       c.rainingRaw = raw;
       c.raining = !!this.rainOn;
       this.log.info(this.tr('weather', { t: c.temp, h: c.humidity, c: c.weatherCode, r: c.raining, w: raw, p: Math.max(c.precipitation || 0, c.rain || 0, c.showers || 0), d: c.radarHit }));
@@ -312,6 +328,7 @@ class LocationInstance {
   shutdown() {
     this.stopped = true;
     this.timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+    clearTimeout(this.weatherTimer);
     if (this.delegate) this.delegate.shutdown();
   }
 }
