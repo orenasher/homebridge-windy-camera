@@ -352,7 +352,7 @@ class WindyCameraPlatform {
         zoom: Math.round(num(cu.zoom, Math.min(12, z + 3), 3, 12)),
         captureIntervalMs: Math.round(num(cu.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000)),
       });
-      this.instances.push(new LocationInstance(log, c, api, { folder: 'closeup', label: he ? 'קרוב' : 'Close-up', noSensors: true }));
+      this.instances.push(new LocationInstance(log, c, api, { folder: 'closeup', label: he ? 'קרוב' : 'Close-up', noSensors: !cu.sensors }));
     }
     (Array.isArray(raw.extraLocations) ? raw.extraLocations : []).slice(0, MAX_EXTRA).forEach((loc, i) => {
       if (!loc || typeof loc !== 'object') return;

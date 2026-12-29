@@ -1715,6 +1715,12 @@
               }
             ],
             "description": "Lets each camera look different, e.g. satellite on the main camera and streets on the close-up. / מאפשר לכל מצלמה להיראות אחרת, למשל לוויין בראשית ורחובות בקרובה."
+          },
+          "sensors": {
+            "title": "Also add sensors to the close-up camera / הוסף חיישנים גם למצלמה הקרובה",
+            "type": "boolean",
+            "default": false,
+            "description": "Uses the same sensor settings as the main camera (rain, temperature, humidity...). / משתמש באותן הגדרות חיישנים של המצלמה הראשית."
           }
         }
       },
@@ -2476,6 +2482,7 @@
         "closeUp.zoom",
         "closeUp.name",
         "closeUp.mapStyle",
+        "closeUp.sensors",
         "closeUp.captureIntervalMs"
       ]
     },

@@ -1,5 +1,14 @@
 # Changelog · מה חדש
 
+## 2.10.0
+
+- 📍 **Address search for every extra location.** In the designer screen, under *Extra locations (up to 3)*, add a location, type its address and press *Find*. Its camera and sensors use that exact point. Off by default (no extra locations until you add one).
+- 🌡️ **Sensors on the close-up camera.** New `closeUp.sensors` (off by default, also a switch in the designer): the close-up camera gets its own rain / temperature sensors, with the same settings as the main camera.
+- ℹ️ Data limits still apply: the forecast grid is a few km and a radar pixel is about 600 m - 1 km.
+- 📍 **חיפוש כתובת לכל מיקום נוסף.** במסך המעצב, ב*מיקומים נוספים (עד 3)*, מוסיפים מיקום, כותבים כתובת ולוחצים *חפש*. המצלמה והחיישנים שלו משתמשים בנקודה המדויקת. כבוי כברירת מחדל (אין מיקומים נוספים עד שמוסיפים).
+- 🌡️ **חיישנים למצלמה הקרובה.** חדש: `closeUp.sensors` (כבוי כברירת מחדל, וגם מתג במעצב): המצלמה הקרובה מקבלת חיישני גשם / טמפרטורה משלה, באותן הגדרות כמו המצלמה הראשית.
+- ℹ️ מגבלות הנתונים נשארות: רשת התחזית היא כמה ק״מ ופיקסל מכ״ם הוא כ‑600 מ׳ עד קילומטר.
+
 ## 2.9.0
 
 - 🗺️ **A different map for each camera.** New `closeUp.mapStyle` and `extraLocations[].mapStyle`: satellite, streets (roads and street names), voyager, dark or topographic. For example satellite on the main camera and streets on the close-up. Also in the designer screen for the close-up camera. Empty = same as the main camera, so nothing changes unless you pick one.

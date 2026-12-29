@@ -109,6 +109,7 @@
       <div class="hint" id="mapHint"></div></div>
     <div class="box" id="mapExtra"></div>
     <div class="box" id="closeBox"></div>
+    <div class="box" id="extraBox"></div>
   </div>
 
   <h2 id="h_look"></h2>
@@ -271,10 +272,10 @@
   var X = {
     en: { sens: 'More sensors', soon: 'Rain soon (next hour)', storm: 'Storm', windy: 'Strong wind', uv: 'High UV', confirm: 'Confirm rain with the radar', cNone: 'Off (weather model only)', cRadar: 'Model + radar', cOnly: 'Radar only', cHint: 'Fewer false rain alerts. If the radar cannot be read, the weather model is used.',
       cu: 'Close-up camera', cuOn: 'Add a zoomed-in camera on the same place', cuHint: 'A second camera in Apple Home (pair it with the same PIN). Uses more CPU; more locations are in All settings.',
-      mx: 'Map extras', sharp: 'Sharper map (more detail, ~4x map downloads)', cuStyle: 'Close-up map style', sSame: 'Same as the main camera', sSat: 'Satellite', sStr: 'Streets (roads and street names)', sVoy: 'Voyager (soft colors)', sDark: 'Dark', sTopo: 'Topographic', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
+      mx: 'Map extras', sharp: 'Sharper map (more detail, ~4x map downloads)', cuStyle: 'Close-up map style', cuSens: 'Also add rain / temperature sensors for the close-up', xl: 'Extra locations (up to 3)', xlHint: 'Each location is its own camera with its own sensors, set by its exact address. Pair each one in Apple Home (same PIN).', xlAdd: 'Add a location', xlName: 'Name', xlAddr: 'Address', xlDel: 'Remove', xlSet: 'Set: ', sSame: 'Same as the main camera', sSat: 'Satellite', sStr: 'Streets (roads and street names)', sVoy: 'Voyager (soft colors)', sDark: 'Dark', sTopo: 'Topographic', rsrc: 'Radar source', rsRv: 'RainViewer (default)', rsIms: 'Israel Meteorological Service (sharper, Israel only)', csrc: 'Radar for confirmation', clouds: 'Clouds (infrared satellite)', anim: 'Animated radar in the live view', mxHint: 'Works with the satellite / streets / dark / topo map styles only (not Windy).', ox: 'Overlay extras', sun: 'Sunrise / sunset', wdir: 'Wind direction arrow', uvs: 'UV index', auto: 'Dark theme at night' },
     he: { sens: 'חיישנים נוספים', soon: 'גשם בקרוב (בשעה הקרובה)', storm: 'סערה', windy: 'רוח חזקה', uv: 'קרינת UV גבוהה', confirm: 'אישור גשם במכ״ם', cNone: 'כבוי (מודל מזג אוויר בלבד)', cRadar: 'מודל + מכ״ם', cOnly: 'מכ״ם בלבד', cHint: 'פחות התראות שווא. אם אי אפשר לקרוא את המכ״ם משתמשים במודל.',
       cu: 'מצלמה קרובה', cuOn: 'הוסף מצלמה מוגדלת על אותו מקום', cuHint: 'מצלמה שנייה ב-Apple Home (מצמידים עם אותו PIN). צורכת עוד מעבד; מיקומים נוספים ב"כל ההגדרות".',
-      mx: 'תוספות למפה', sharp: 'מפה חדה יותר (יותר פירוט, בערך פי 4 הורדות מפה)', cuStyle: 'סגנון מפה למצלמה הקרובה', sSame: 'כמו המצלמה הראשית', sSat: 'לוויין', sStr: 'רחובות וכבישים', sVoy: 'Voyager (צבעים רכים)', sDark: 'כהה', sTopo: 'טופוגרפי', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
+      mx: 'תוספות למפה', sharp: 'מפה חדה יותר (יותר פירוט, בערך פי 4 הורדות מפה)', cuStyle: 'סגנון מפה למצלמה הקרובה', cuSens: 'הוסף גם חיישני גשם / טמפרטורה למצלמה הקרובה', xl: 'מיקומים נוספים (עד 3)', xlHint: 'כל מיקום הוא מצלמה נפרדת עם חיישנים משלה, לפי הכתובת המדויקת שלו. כל אחד מוצמד בנפרד ב-Apple Home (אותו PIN).', xlAdd: 'הוסף מיקום', xlName: 'שם', xlAddr: 'כתובת', xlDel: 'הסר', xlSet: 'נקבע: ', sSame: 'כמו המצלמה הראשית', sSat: 'לוויין', sStr: 'רחובות וכבישים', sVoy: 'Voyager (צבעים רכים)', sDark: 'כהה', sTopo: 'טופוגרפי', rsrc: 'מקור המכ״ם', rsRv: 'RainViewer (ברירת מחדל)', rsIms: 'השירות המטאורולוגי הישראלי (חד יותר, ישראל בלבד)', csrc: 'מכ״ם לאישור', clouds: 'עננים (לוויין אינפרא‑אדום)', anim: 'מכ״ם מונפש בצפייה החיה', mxHint: 'עובד רק עם סגנונות לוויין / רחובות / כהה / טופוגרפי (לא Windy).', ox: 'תוספות לשכבת המידע', sun: 'זריחה / שקיעה', wdir: 'חץ כיוון רוח', uvs: 'מדד UV', auto: 'ערכת נושא כהה בלילה' }
   };
   function togBox(host, title, items, hint) {
     host.innerHTML = '<label class="t">' + title + '</label>';
@@ -294,6 +295,44 @@
     [['rainviewer', X[lang].rsRv], ['ims', X[lang].rsIms]].forEach(function (a) { var op = document.createElement('option'); op.value = a[0]; op.textContent = a[1]; sel.appendChild(op); });
     sel.value = value || 'rainviewer'; sel.onchange = function () { onPick(this.value); }; host.appendChild(sel);
   }
+  function renderExtraLocs() {
+    var x = X[lang], host = $('extraBox'); host.innerHTML = '';
+    var h = document.createElement('label'); h.className = 't'; h.textContent = x.xl; host.appendChild(h);
+    var list = cfg.extraLocations = Array.isArray(cfg.extraLocations) ? cfg.extraLocations : [];
+    list.forEach(function (loc, i) {
+      var row = document.createElement('div'); row.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)';
+      var nm = document.createElement('input'); nm.type = 'text'; nm.placeholder = x.xlName; nm.value = loc.name || ''; nm.style.width = '100%';
+      nm.oninput = function () { loc.name = this.value; pushCfg(); }; row.appendChild(nm);
+      var line = document.createElement('div'); line.style.cssText = 'display:flex;gap:8px;margin-top:6px';
+      var ad = document.createElement('input'); ad.type = 'text'; ad.placeholder = x.xlAddr + ': Dizengoff 50, Tel Aviv'; ad.style.flex = '1';
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'btn'; go.textContent = x.addrBtn;
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn'; del.textContent = x.xlDel;
+      line.appendChild(ad); line.appendChild(go); line.appendChild(del); row.appendChild(line);
+      var msg = document.createElement('div'); msg.className = 'hint';
+      msg.textContent = (isFinite(loc.lat) && isFinite(loc.lon) && loc.lat != null) ? x.xlSet + (loc.locationName || (Number(loc.lat).toFixed(4) + ', ' + Number(loc.lon).toFixed(4))) : x.xlHint;
+      row.appendChild(msg);
+      go.onclick = function () {
+        var q = ad.value.trim(); if (!q) return; msg.textContent = x.addrBusy;
+        fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=' + lang + '&q=' + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (a) {
+            if (!a || !a.length) { msg.textContent = x.addrNone; return; }
+            var la = parseFloat(a[0].lat), lo = parseFloat(a[0].lon); if (!isFinite(la) || !isFinite(lo)) { msg.textContent = x.addrNone; return; }
+            loc.lat = la; loc.lon = lo; loc.locationName = q; delete loc.city;
+            if (!loc.name) { loc.name = q; nm.value = q; }
+            msg.textContent = x.xlSet + a[0].display_name.split(',').slice(0, 3).join(','); pushCfg();
+          }).catch(function () { msg.textContent = x.addrFail; });
+      };
+      del.onclick = function () { list.splice(i, 1); if (!list.length) delete cfg.extraLocations; pushCfg(); renderExtraLocs(); };
+      host.appendChild(row);
+    });
+    if (list.length < 3) {
+      var add = document.createElement('button'); add.type = 'button'; add.className = 'btn'; add.style.marginTop = '10px'; add.textContent = '+ ' + x.xlAdd;
+      add.onclick = function () { list.push({ name: '' }); renderExtraLocs(); };
+      host.appendChild(add);
+    }
+    if (!list.length) { var hh = document.createElement('div'); hh.className = 'hint'; hh.textContent = x.xlHint; host.appendChild(hh); }
+  }
   function extras(o) {
     var x = X[lang], sn = cfg.sensors || {}, mp = cfg.map || {}, wc = cfg.weather || {};
     togBox($('sensorExtra'), x.sens, [[x.soon, sn.rainSoon, setIn('sensors', 'rainSoon')], [x.storm, sn.storm, setIn('sensors', 'storm')], [x.windy, sn.windy, setIn('sensors', 'windy')], [x.uv, sn.uvHigh, setIn('sensors', 'uvHigh')]]);
@@ -303,7 +342,8 @@
     sel.value = wc.rainConfirm || 'none'; sel.onchange = function () { cfg.weather = cfg.weather || {}; cfg.weather.rainConfirm = this.value; pushCfg(); };
     cb.appendChild(sel); var h = document.createElement('div'); h.className = 'hint'; h.textContent = x.cHint; cb.appendChild(h);
     srcSelect(cb, x.csrc, wc.radarSource, function (v) { cfg.weather = cfg.weather || {}; cfg.weather.radarSource = v; pushCfg(); });
-    togBox($('closeBox'), x.cu, [[x.cuOn, cfg.closeUp && cfg.closeUp.enabled, setIn('closeUp', 'enabled')]], x.cuHint);
+    togBox($('closeBox'), x.cu, [[x.cuOn, cfg.closeUp && cfg.closeUp.enabled, setIn('closeUp', 'enabled')], [x.cuSens, cfg.closeUp && cfg.closeUp.sensors, setIn('closeUp', 'sensors')]], x.cuHint);
+    renderExtraLocs();
     (function () {
       var host = $('closeBox'), l = document.createElement('label'); l.className = 't'; l.style.marginTop = '10px'; l.textContent = x.cuStyle; host.appendChild(l);
       var st = document.createElement('select');

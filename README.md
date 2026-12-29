@@ -187,6 +187,12 @@ Turn on only what you want, in the settings screen or JSON.
 
 **Overlay extras** (`overlay.*`): `showSun` (sunrise/sunset), `showWindDir` (wind arrow), `showUv`, `autoTheme` (light theme turns dark at night).
 
+## New in 2.10 (everything is OFF by default)
+
+- **Address search for every extra location.** In the designer screen, *Extra locations (up to 3)*: add a location, type its address and press *Find*. Its camera and sensors then work from that exact point.
+- **Sensors on the close-up camera.** `closeUp.sensors: true` (designer: *Also add rain / temperature sensors for the close-up*) gives the close-up camera its own sensors, using the same sensor settings as the main camera.
+- The data limits still apply: the forecast grid is a few km and a radar pixel is about 600 m - 1 km, so an address is as exact as that data allows.
+
 ## New in 2.9 (everything is OFF by default)
 
 - **A different map for each camera.** `closeUp.mapStyle` and `extraLocations[].mapStyle` (`satellite`, `streets`, `voyager`, `dark`, `topo`; empty = same as the main camera). For example: satellite on the main camera and *streets* (roads and street names) on the close-up. In the designer screen, *Close-up map style*.
@@ -314,6 +320,12 @@ Homebridge UI ← Plugins ← חפשו `homebridge-windy-camera` ← Install. פ
 **עננים (לוויין אינפרא‑אדום)** - `map.clouds: true`, `map.cloudsOpacity`. רק בסגנונות שאינם Windy.
 
 **תוספות לשכבת המידע** (`overlay.*`): `showSun` (זריחה/שקיעה), `showWindDir` (חץ כיוון רוח), `showUv`, `autoTheme` (ערכת נושא בהירה הופכת כהה בלילה).
+
+## חדש בגרסה 2.10 (הכול כבוי כברירת מחדל)
+
+- **חיפוש כתובת לכל מיקום נוסף.** במסך המעצב, *מיקומים נוספים (עד 3)*: מוסיפים מיקום, כותבים כתובת ולוחצים *חפש*. המצלמה והחיישנים שלו עובדים מהנקודה המדויקת הזאת.
+- **חיישנים למצלמה הקרובה.** `closeUp.sensors: true` (במעצב: *הוסף גם חיישני גשם / טמפרטורה למצלמה הקרובה*) נותן למצלמה הקרובה חיישנים משלה, באותן הגדרות חיישנים של המצלמה הראשית.
+- מגבלות הנתונים נשארות: רשת התחזית היא כמה ק״מ ופיקסל מכ״ם הוא כ‑600 מ׳ עד קילומטר, ולכן כתובת מדויקת כמו שהנתונים מאפשרים.
 
 ## חדש בגרסה 2.9 (הכול כבוי כברירת מחדל)
 
