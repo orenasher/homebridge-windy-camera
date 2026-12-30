@@ -1,5 +1,14 @@
 # Changelog · מה חדש
 
+## 2.11.1
+
+- 🌦️ **No old readings** – when the weather can't be updated for more than 3 hours, the sensors show "No Response" instead of staying on the last reading (such as "raining").
+- 🛟 **A mistake in the settings no longer removes sensors** – if an extra location has a wrong city or lat/lon, its sensors stay in Apple Home with their rooms and automations until it is fixed.
+- 🔒 The debug log no longer shows the encryption key of the live view.
+- 🌦️ **בלי נתונים ישנים** – כשמזג האוויר לא מתעדכן יותר מ-3 שעות, החיישנים מציגים "לא מגיב" במקום להישאר על הנתון האחרון (למשל "יורד גשם").
+- 🛟 **טעות בהגדרות כבר לא מוחקת חיישנים** – אם למיקום נוסף יש עיר או קואורדינטות שגויות, החיישנים שלו נשארים באפליקציית הבית עם החדרים והאוטומציות עד שמתקנים.
+- 🔒 לוג ה-debug כבר לא מציג את מפתח ההצפנה של השידור החי.
+
 ## 2.11.0
 
 - 🎯 **Fewer missed showers.** Three new options, all **off by default** (existing setups do not change):

@@ -226,6 +226,17 @@ class LocationInstance {
     if (this.sensorServices.hum) this.sensorServices.hum.updateCharacteristic(Characteristic.CurrentRelativeHumidity, cur.humidity);
   }
 
+  // The weather is not known: show "No Response" instead of an old (or guessed) reading. The next good reading clears it.
+  sensorsUnknown() {
+    const { Characteristic, HapStatusError, HAPStatus } = this.hap;
+    const fail = () => new HapStatusError(HAPStatus.SERVICE_COMMUNICATION_FAILURE);
+    for (const [key, entry] of Object.entries(this.sensorServices)) {
+      if (key === 'temp') entry.updateCharacteristic(Characteristic.CurrentTemperature, fail());
+      else if (key === 'hum') entry.updateCharacteristic(Characteristic.CurrentRelativeHumidity, fail());
+      else entry.svc.updateCharacteristic(Characteristic[entry.charName], fail());
+    }
+  }
+
   // ---------- weather + capture ----------
   // Next weather refresh: the normal interval, or (weather.fastRefresh) every few minutes while it rains / the model reports rain.
   scheduleWeather() {
@@ -279,6 +290,7 @@ class LocationInstance {
         this.log.warn(this.tr('weatherOld'));
         this.weather = null;
       }
+      if (!this.weather) this.sensorsUnknown();
     }
   }
 
@@ -379,6 +391,7 @@ class WindyCameraPlatform {
         city: loc.city || CUSTOM_CITY_LABEL, lat: loc.lat, lon: loc.lon, locationName: loc.locationName,
       });
       if (!loc.city && !(Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lon)))) {
+        this.skipped = true;
         log.warn(`[${c.name}] extra location needs a city or lat/lon - skipped / למיקום הנוסף חסרה עיר או קואורדינטות - מדלג`);
         return;
       }
@@ -398,8 +411,29 @@ class WindyCameraPlatform {
     else (this.orphans = this.orphans || []).push(accessory);
   }
 
+  // Shows "No Response" for accessories that are kept but that nothing controls right now.
+  noResponse(accessory) {
+    const { Service, HapStatusError, HAPStatus } = this.api.hap;
+    const fail = () => new HapStatusError(HAPStatus.SERVICE_COMMUNICATION_FAILURE);
+    for (const service of accessory.services) {
+      if (service.UUID === Service.AccessoryInformation.UUID) continue;
+      for (const c of service.characteristics || []) {
+        if (c.displayName === 'Name' || c.displayName === 'Configured Name') continue;
+        c.onGet(() => { throw fail(); });
+        c.onSet(() => { throw fail(); });
+        c.updateValue(fail());
+      }
+    }
+  }
+
   cleanup() {
     if (this.orphans && this.orphans.length) {
+      // A mistake in the settings of one location must not remove its sensors (and their rooms and automations).
+      if (this.skipped) {
+        this.instances[0].log.warn(`${this.orphans.length} accessories were kept because an extra location was skipped. Fix its city or lat/lon and restart. / האביזרים נשמרו כי מיקום נוסף דולג. תקנו את העיר או הקואורדינטות והפעילו מחדש.`);
+        this.orphans.forEach((a) => this.noResponse(a));
+        return;
+      }
       this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, this.orphans);
       this.orphans = [];
     }
