@@ -1,5 +1,18 @@
 # Changelog · מה חדש
 
+## 2.11.3
+
+- 🛟 **A mistake in the ffmpeg path no longer stops Homebridge** – the camera shows its picture in the full size, and the log says what to fix.
+- 🔒 **An address as a camera name** – if an extra location still has the address you typed as its name, the camera is now called "Rain Radar 2", so the address does not reach the Homebridge log. Its sensors keep their names.
+- ✂️ **Long camera names** – a name that is too long for HomeKit is shortened, so the camera appears in Apple Home.
+- 🌉 **Two settings blocks on two child bridges** no longer mix up their cameras.
+- ✅ Nothing changes when you update: your camera, sensors, rooms and automations stay.
+- 🛟 **טעות בנתיב של ffmpeg כבר לא עוצרת את Homebridge** – המצלמה מציגה את התמונה בגודל המלא, והלוג מסביר מה לתקן.
+- 🔒 **כתובת בתור שם מצלמה** – אם למיקום נוסף עדיין יש שם שהוא הכתובת שהקלדתם, המצלמה תיקרא עכשיו למשל "מכ״ם גשם 2", כדי שהכתובת לא תופיע בלוג של Homebridge. שמות החיישנים שלה לא משתנים.
+- ✂️ **שמות מצלמה ארוכים** – שם ארוך מדי ל‑HomeKit מתקצר, כדי שהמצלמה תופיע באפליקציית הבית.
+- 🌉 **שתי הגדרות של הפלאגין על שני child bridges** כבר לא מתערבבות.
+- ✅ שום דבר לא משתנה בעדכון: המצלמה, החיישנים, החדרים והאוטומציות נשארים.
+
 ## 2.11.2
 
 - 🏷️ **Rename a camera without losing anything** – a new camera name, a new language or a new place now keeps the same camera and sensors in Apple Home, with their rooms and automations. Until now the sensors were removed and the camera had to be added again. Nothing changes when you update.

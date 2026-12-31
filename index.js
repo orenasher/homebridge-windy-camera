@@ -23,6 +23,16 @@ const PLACEHOLDER_JPEG = Buffer.from(
 // An error text that is safe for the log: addresses in it (such as the Windy map) hold the exact location.
 const safe = (e) => String((e && e.message) || e).replace(/\b(\w+:\/\/[^\s/?#"'`)]+)[^\s"'`)]*/g, '$1/…');
 
+// The start of a name that fits in `max` bytes. A Hebrew letter is 2 bytes.
+function fitName(name, max) {
+  let out = '';
+  for (const ch of name) { if (Buffer.byteLength(out + ch) > max) break; out += ch; }
+  if (out === name) return name;
+  const word = out.lastIndexOf(' '); // not in the middle of a word
+  return (word > out.length / 2 ? out.slice(0, word) : out).trim();
+}
+const CAMERA_NAME_BYTES = 58; // a longer name does not fit in the network name of the camera, and it never appears in Home
+
 class LocationInstance {
   constructor(log, config, api, opts) {
     this.opts = opts || {};
@@ -52,6 +62,10 @@ class LocationInstance {
     }
     try { fs.mkdirSync(path.dirname(this.imagePath), { recursive: true }); } catch (e) { /* ignore */ }
 
+    // The name shown in Home. The identity never depends on it.
+    const wantedName = this.opts.shownName || this.cfg.name;
+    this.shownName = fitName(wantedName, CAMERA_NAME_BYTES);
+    if (this.shownName !== wantedName) this.log.warn(this.tr('longName', CAMERA_NAME_BYTES));
     this.setIdentity(this.opts.identity || LocationInstance.identityOf(this.hap, this.cfg.name));
     this.anim = { time: 0 };
     this.delegate = new WindyCameraDelegate(this.hap, this.log, this.cfg, () => this.currentImage(), () => this.framesInfo());
@@ -64,6 +78,8 @@ class LocationInstance {
   static identityOf(hap, name) {
     return { camera: hap.uuid.generate(`${PLUGIN_NAME}:camera:${name}`), sensors: hap.uuid.generate(`${PLUGIN_NAME}:sensors:${name}`) };
   }
+
+  sensorsName() { return fitName(this.shownName, 64 - ' Sensors'.length) + ' Sensors'; }
 
   setIdentity(identity) {
     this.uuidCamera = identity.camera;
@@ -124,11 +140,11 @@ class LocationInstance {
     if (this.cfg.mode === 'bridged') {
       let acc = this.cachedAccessories.get(this.uuidCamera);
       if (!acc) {
-        acc = new this.api.platformAccessory(this.cfg.name, this.uuidCamera, this.hap.Categories.IP_CAMERA);
+        acc = new this.api.platformAccessory(this.shownName, this.uuidCamera, this.hap.Categories.IP_CAMERA);
         acc.configureController(this.delegate.controller);
         this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [acc]);
       }
-      this.showName(acc, this.cfg.name);
+      this.showName(acc, this.shownName);
       this.fillInfo(acc);
       this.log.info(this.tr('bridged'));
       return;
@@ -136,7 +152,7 @@ class LocationInstance {
     // external (unbridged) accessory - default. Paired separately with the same PIN as the bridge.
     const stale = this.cachedAccessories.get(this.uuidCamera);
     if (stale) this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [stale]);
-    const acc = new this.api.platformAccessory(this.cfg.name, this.uuidCamera, this.hap.Categories.IP_CAMERA);
+    const acc = new this.api.platformAccessory(this.shownName, this.uuidCamera, this.hap.Categories.IP_CAMERA);
     acc.configureController(this.delegate.controller);
     this.fillInfo(acc);
     this.api.publishExternalAccessories(PLUGIN_NAME, [acc]);
@@ -169,9 +185,9 @@ class LocationInstance {
       return;
     }
     const { Service, Characteristic } = this.hap;
-    const acc = cached || new this.api.platformAccessory(this.cfg.name + ' Sensors', this.uuidSensors, this.hap.Categories.SENSOR);
-    this.showName(acc, this.cfg.name + ' Sensors');
-    acc.context.windy = { key: this.opts.key || 'main', id: this.opts.id, camera: this.uuidCamera }; // finds its camera again if ids.json is lost
+    const acc = cached || new this.api.platformAccessory(this.sensorsName(), this.uuidSensors, this.hap.Categories.SENSOR);
+    this.showName(acc, this.sensorsName());
+    acc.context.windy = { key: this.opts.key || 'main', id: this.opts.id, camera: this.uuidCamera }; // finds its camera again if the saved identities are lost
     this.fillInfoGeneric(acc, 'Windy Weather Sensors', 'WINDY-S-' + this.uuidSensors.slice(0, 8));
 
     const kinds = {
@@ -423,10 +439,10 @@ class WindyCameraPlatform {
       const at = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v).toFixed(4) : '');
       locs.push({ key: 'loc', id: loc.id ? String(loc.id) : undefined, slot: `loc${i + 2}`, name: normalize({ ...base, name: loc.name || `${base.name || 'Rain Radar'} ${i + 2}` }).name, place: loc.city || (at(loc.lat) && at(loc.lon) ? `${at(loc.lat)},${at(loc.lon)}` : '') });
     }
-    this.ids = new Ids(api.user.storagePath(), raw, mainName);
+    this.ids = new Ids({ storagePath: api.user.storagePath(), configPath: api.user.configPath && api.user.configPath(), platform: PLATFORM_NAME, config: raw, mainName });
     const saved = this.ids.match(locs);
     this.locs = new Map(); // location -> its identity
-    const used = new Set([...saved.values()].map((e) => e.camera));
+    const used = new Set([...this.ids.others, ...[...saved.values()].map((e) => e.camera)]);
     for (const l of locs) {
       const e = saved.get(l);
       if (e) { this.locs.set(l, { camera: e.camera, sensors: e.sensors }); continue; }
@@ -472,7 +488,10 @@ class WindyCameraPlatform {
       c.zoom = Math.round(num(loc.zoom, z, 3, 12));
       c.captureIntervalMs = Math.round(num(loc.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000));
       if (loc.sensors === false) c.sensors = { rain: false, temperature: false, humidity: false };
-      this.instances.push(new LocationInstance(log, c, api, { ...optsOf(l), folder: 'loc' + (i + 2), label: c.name, logLabel }));
+      // Until 2.11.1 the settings screen saved the typed address as the name. Homebridge writes camera names to its log.
+      const isAddress = loc.name && loc.locationName && !loc.city && String(loc.name).trim() === String(loc.locationName).trim() && /[\d,]/.test(loc.name);
+      const shownName = isAddress ? `${main.cfg.name} ${i + 2}` : undefined;
+      this.instances.push(new LocationInstance(log, c, api, { ...optsOf(l), shownName, folder: 'loc' + (i + 2), label: c.name, logLabel }));
     });
     api.on('didFinishLaunching', () => this.cleanup());
   }
@@ -500,7 +519,7 @@ class WindyCameraPlatform {
     };
     const lost = this.instances.filter((i) => i.opts.loc && this.fresh.has(i.opts.loc) && !i.cachedAccessories.size);
     for (const inst of lost) {
-      // ids.json was deleted: the sensors know which camera they belong to
+      // the saved identities were deleted: the sensors know which camera they belong to
       const a = orphans.find((x) => {
         const w = x.context && x.context.windy;
         return w && w.camera && w.key === inst.opts.key && (w.key !== 'loc' || (w.id && w.id === inst.opts.id));
