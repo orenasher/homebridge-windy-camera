@@ -9,6 +9,7 @@ const { radarHit } = require('./lib/radarcheck');
 const { imsHit } = require('./lib/ims');
 const { WindyCameraDelegate } = require('./lib/camera');
 const { t } = require('./lib/i18n');
+const { Ids } = require('./lib/ids');
 const { CUSTOM_CITY_LABEL } = require('./lib/cities');
 
 const PLUGIN_NAME = 'homebridge-windy-camera';
@@ -19,10 +20,13 @@ const PLACEHOLDER_JPEG = Buffer.from(
   '/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABNAAEBAAAAAAAAAAAAAAAAAAAABwEBAQEAAAAAAAAAAAAAAAAAAAMEEAEAAAAAAAAAAAAAAAAAAAAAEQEAAAAAAAAAAAAAAAAAAAAA/8AAEQgA3AFAAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8Ak4DWgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//9k=',
   'base64');
 
+// An error text that is safe for the log: addresses in it (such as the Windy map) hold the exact location.
+const safe = (e) => String((e && e.message) || e).replace(/\b(\w+:\/\/[^\s/?#"'`)]+)[^\s"'`)]*/g, '$1/…');
+
 class LocationInstance {
   constructor(log, config, api, opts) {
     this.opts = opts || {};
-    this.log = this.opts.label ? prefixLog(log, this.opts.label) : log;
+    this.log = this.opts.logLabel || this.opts.label ? prefixLog(log, this.opts.logLabel || this.opts.label) : log;
     this.api = api;
     this.hap = api.hap;
     this.cfg = normalize(config);
@@ -48,14 +52,23 @@ class LocationInstance {
     }
     try { fs.mkdirSync(path.dirname(this.imagePath), { recursive: true }); } catch (e) { /* ignore */ }
 
-    this.uuidCamera = this.hap.uuid.generate(`${PLUGIN_NAME}:camera:${this.cfg.name}`);
-    this.uuidSensors = this.hap.uuid.generate(`${PLUGIN_NAME}:sensors:${this.cfg.name}`);
-    this.uuids = [this.uuidCamera, this.uuidSensors];
+    this.setIdentity(this.opts.identity || LocationInstance.identityOf(this.hap, this.cfg.name));
     this.anim = { time: 0 };
     this.delegate = new WindyCameraDelegate(this.hap, this.log, this.cfg, () => this.currentImage(), () => this.framesInfo());
 
     api.on('didFinishLaunching', () => this.start());
     api.on('shutdown', () => this.shutdown());
+  }
+
+  // The identity that versions up to 2.11.1 made from the camera name. Now only the start value: see lib/ids.js
+  static identityOf(hap, name) {
+    return { camera: hap.uuid.generate(`${PLUGIN_NAME}:camera:${name}`), sensors: hap.uuid.generate(`${PLUGIN_NAME}:sensors:${name}`) };
+  }
+
+  setIdentity(identity) {
+    this.uuidCamera = identity.camera;
+    this.uuidSensors = identity.sensors;
+    this.uuids = [this.uuidCamera, this.uuidSensors];
   }
 
   // Homebridge restores cached bridged accessories here (sensors, and the camera in "bridged" mode).
@@ -96,7 +109,7 @@ class LocationInstance {
     if (!this.cfg.chromiumPath) {
       this.log.warn(this.tr('noChromium'));
     }
-    this.log.info(this.tr('ready', { where: this.cfg.locationName || this.cfg.cityLabel, lat: this.cfg.lat, lon: this.cfg.lon, q: this.cfg.image.quality, w: this.cfg.image.width, h: this.cfg.image.height, s: Math.round(this.cfg.captureIntervalMs / 1000) }));
+    this.log.info(this.tr('ready', { q: this.cfg.image.quality, w: this.cfg.image.width, h: this.cfg.image.height, s: Math.round(this.cfg.captureIntervalMs / 1000) }));
 
     if (this.cfg.weather.enabled) {
       this.refreshWeather().finally(() => this.scheduleCapture(500));
@@ -115,6 +128,7 @@ class LocationInstance {
         acc.configureController(this.delegate.controller);
         this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [acc]);
       }
+      this.showName(acc, this.cfg.name);
       this.fillInfo(acc);
       this.log.info(this.tr('bridged'));
       return;
@@ -127,6 +141,15 @@ class LocationInstance {
     this.fillInfo(acc);
     this.api.publishExternalAccessories(PLUGIN_NAME, [acc]);
     this.log.info(this.tr('external'));
+  }
+
+  // A new name in the settings: only the shown name of the existing accessory changes
+  showName(acc, name) {
+    if (acc.displayName === name) return;
+    const { Service, Characteristic } = this.hap;
+    acc.displayName = name;
+    const info = acc.getService(Service.AccessoryInformation);
+    if (info) info.setCharacteristic(Characteristic.Name, name);
   }
 
   fillInfo(acc) {
@@ -147,6 +170,8 @@ class LocationInstance {
     }
     const { Service, Characteristic } = this.hap;
     const acc = cached || new this.api.platformAccessory(this.cfg.name + ' Sensors', this.uuidSensors, this.hap.Categories.SENSOR);
+    this.showName(acc, this.cfg.name + ' Sensors');
+    acc.context.windy = { key: this.opts.key || 'main', id: this.opts.id, camera: this.uuidCamera }; // finds its camera again if ids.json is lost
     this.fillInfoGeneric(acc, 'Windy Weather Sensors', 'WINDY-S-' + this.uuidSensors.slice(0, 8));
 
     const kinds = {
@@ -155,9 +180,12 @@ class LocationInstance {
       occupancy: [Service.OccupancySensor, 'OccupancyDetected'],
       contact: [Service.ContactSensor, 'ContactSensorState'],
     };
+    // Still raining after a restart? Keep the last state until there are enough readings to change it.
+    if (this.rainOn === undefined) this.rainOn = typeof acc.context.rainOn === 'boolean' ? acc.context.rainOn : this.lastRain(acc, kinds);
     const wanted = new Set();
     const ensure = (type, name, subtype) => {
-      if (this.opts.label) name = `${name} – ${this.opts.label}`; // extra cameras: keep their sensors apart from the main ones
+      // extra cameras: keep their sensors apart from the main ones
+      if (this.opts.label) name = `${name} - ${this.opts.label}`; // a plain hyphen: HomeKit does not accept a dash, and warned about it with the full name in the log
       wanted.add(subtype);
       let svc = acc.getServiceById(type, subtype);
       if (!svc) svc = acc.addService(type, name, subtype);
@@ -194,6 +222,15 @@ class LocationInstance {
     if (!cached) this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [acc]);
     else this.api.updatePlatformAccessories([acc]);
     this.sensorAccessory = acc;
+  }
+
+  // The last state the rain sensor showed in Home (saved by an older version)
+  lastRain(acc, kinds) {
+    for (const [kind, [type, charName]] of Object.entries(kinds)) {
+      const svc = acc.getServiceById(type, 'rain-' + kind);
+      if (svc) { const v = svc.getCharacteristic(this.hap.Characteristic[charName]).value; return v === true || v === 1; }
+    }
+    return false;
   }
 
   fillInfoGeneric(acc, model, serial) {
@@ -282,10 +319,14 @@ class LocationInstance {
       this.weatherActive = !!(raw || this.rainOn || modelRain || mm > 0 || c.radarHit);
       c.rainingRaw = raw;
       c.raining = !!this.rainOn;
+      if (this.sensorAccessory && this.sensorAccessory.context.rainOn !== c.raining) {
+        this.sensorAccessory.context.rainOn = c.raining;
+        this.api.updatePlatformAccessories([this.sensorAccessory]);
+      }
       this.log.info(this.tr('weather', { t: c.temp, h: c.humidity, c: c.weatherCode, r: c.raining, w: raw, p: Math.max(c.precipitation || 0, c.rain || 0, c.showers || 0), d: c.radarHit }));
       this.updateSensors();
     } catch (e) {
-      this.log.warn(this.tr('weatherFail', e.message));
+      this.log.warn(this.tr('weatherFail', safe(e)));
       if (this.weather && Date.now() - this.weather.fetchedAt > 3 * 3600 * 1000) {
         this.log.warn(this.tr('weatherOld'));
         this.weather = null;
@@ -310,14 +351,14 @@ class LocationInstance {
       const fresh = this.weather && Date.now() - this.weather.fetchedAt < 3 * 3600 * 1000 ? this.weather : null;
       await capture(this.cfg, fresh, this.imagePath, undefined, {
         anim: this.anim,
-        onRadarFail: (m) => { if (!this.radarWarned) { this.radarWarned = true; this.log.warn(this.tr('radarFail', m)); } },
-        onAnimFail: (m) => { if (!this.animWarned) { this.animWarned = true; this.log.warn(this.tr('animFail', m)); } },
+        onRadarFail: (m) => { if (!this.radarWarned) { this.radarWarned = true; this.log.warn(this.tr('radarFail', safe(m))); } },
+        onAnimFail: (m) => { if (!this.animWarned) { this.animWarned = true; this.log.warn(this.tr('animFail', safe(m))); } },
       });
       const fi = this.framesInfo();
       if (fi && !this.animAnnounced) { this.animAnnounced = true; this.log.info(this.tr('animReady', { n: fi.count })); }
       if (this.cfg.debug) this.log.info('Radar frame updated');
     } catch (e) {
-      this.log.warn(e && e.code === 'NO_TILES' ? this.tr('noTiles') : this.tr('captureFail', e.message));
+      this.log.warn(e && e.code === 'NO_TILES' ? this.tr('noTiles') : this.tr('captureFail', safe(e)));
     } finally {
       this.capturing = false;
     }
@@ -368,38 +409,70 @@ class WindyCameraPlatform {
     const raw = config || {};
     const base = Object.assign({}, raw);
     delete base.closeUp; delete base.extraLocations;
-    const main = new LocationInstance(log, base, api, {});
+    if (!api.hap || !api.hap.CameraController) { this.instances.push(new LocationInstance(log, base, api, {})); return; }
+    const he = raw.language === 'he';
+    const mainName = normalize(base).name;
+
+    // Every camera gets its saved identity, whatever its name is now
+    const extra = (Array.isArray(raw.extraLocations) ? raw.extraLocations : []).slice(0, MAX_EXTRA)
+      .map((loc, i) => ({ loc, i })).filter(({ loc }) => loc && typeof loc === 'object');
+    const closeName = (raw.closeUp && raw.closeUp.name) || (base.name || 'Rain Radar') + (he ? ' – קרוב' : ' – Close-up');
+    const locs = [{ key: 'main', name: mainName }];
+    if (raw.closeUp && raw.closeUp.enabled) locs.push({ key: 'closeup', name: normalize({ ...base, name: closeName }).name });
+    for (const { loc, i } of extra) {
+      const at = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v).toFixed(4) : '');
+      locs.push({ key: 'loc', id: loc.id ? String(loc.id) : undefined, slot: `loc${i + 2}`, name: normalize({ ...base, name: loc.name || `${base.name || 'Rain Radar'} ${i + 2}` }).name, place: loc.city || (at(loc.lat) && at(loc.lon) ? `${at(loc.lat)},${at(loc.lon)}` : '') });
+    }
+    this.ids = new Ids(api.user.storagePath(), raw, mainName);
+    const saved = this.ids.match(locs);
+    this.locs = new Map(); // location -> its identity
+    const used = new Set([...saved.values()].map((e) => e.camera));
+    for (const l of locs) {
+      const e = saved.get(l);
+      if (e) { this.locs.set(l, { camera: e.camera, sensors: e.sensors }); continue; }
+      let identity = LocationInstance.identityOf(api.hap, l.name);
+      // two locations with one name, or a name that another camera had before
+      for (let n = 2; used.has(identity.camera); n++) identity = LocationInstance.identityOf(api.hap, `${l.name}#${n}`);
+      used.add(identity.camera);
+      this.locs.set(l, identity);
+    }
+    this.fresh = new Set(locs.filter((l) => !saved.has(l)));
+    const optsOf = (l) => ({ key: l.key, id: l.id, identity: this.locs.get(l), loc: l });
+    api.on('didFinishLaunching', () => this.recover()); // before the cameras start
+    api.on('shutdown', () => this.ids.release());
+
+    const main = new LocationInstance(log, base, api, optsOf(locs[0]));
     this.instances.push(main);
-    if (!api.hap || !api.hap.CameraController) return;
 
     const z = (main.cfg.windy && main.cfg.windy.zoom) || 9;
     const cu = raw.closeUp || {};
     if (cu.enabled) {
-      const he = main.cfg.language === 'he';
       const c = Object.assign({}, base, {
         map: mapWithStyle(base.map, cu.mapStyle),
-        name: cu.name || (base.name || 'Rain Radar') + (he ? ' – קרוב' : ' – Close-up'),
+        name: closeName,
         zoom: Math.round(num(cu.zoom, Math.min(12, z + 3), 3, 12)),
         captureIntervalMs: Math.round(num(cu.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000)),
       });
-      this.instances.push(new LocationInstance(log, c, api, { folder: 'closeup', label: he ? 'קרוב' : 'Close-up', noSensors: !cu.sensors }));
+      this.instances.push(new LocationInstance(log, c, api, { ...optsOf(locs[1]), folder: 'closeup', label: he ? 'קרוב' : 'Close-up', noSensors: !cu.sensors }));
     }
-    (Array.isArray(raw.extraLocations) ? raw.extraLocations : []).slice(0, MAX_EXTRA).forEach((loc, i) => {
-      if (!loc || typeof loc !== 'object') return;
+    extra.forEach(({ loc, i }) => {
+      const l = locs.find((x) => x.slot === `loc${i + 2}`);
+      // for the log: never the name, because the settings screen used the typed address as the name
+      const logLabel = `${he ? 'מיקום' : 'Location'} ${i + 2}`;
       const c = Object.assign({}, base, loc, {
         name: loc.name || `${base.name || 'Rain Radar'} ${i + 2}`,
         city: loc.city || CUSTOM_CITY_LABEL, lat: loc.lat, lon: loc.lon, locationName: loc.locationName,
       });
       if (!loc.city && !(Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lon)))) {
         this.skipped = true;
-        log.warn(`[${c.name}] extra location needs a city or lat/lon - skipped / למיקום הנוסף חסרה עיר או קואורדינטות - מדלג`);
+        log.warn(`[${logLabel}] extra location needs a city or lat/lon - skipped / למיקום הנוסף חסרה עיר או קואורדינטות - מדלג`);
         return;
       }
       c.map = mapWithStyle(base.map, loc.mapStyle);
       c.zoom = Math.round(num(loc.zoom, z, 3, 12));
       c.captureIntervalMs = Math.round(num(loc.captureIntervalMs, main.cfg.captureIntervalMs, 30000, 3600000));
       if (loc.sensors === false) c.sensors = { rain: false, temperature: false, humidity: false };
-      this.instances.push(new LocationInstance(log, c, api, { folder: 'loc' + (i + 2), label: c.name }));
+      this.instances.push(new LocationInstance(log, c, api, { ...optsOf(l), folder: 'loc' + (i + 2), label: c.name, logLabel }));
     });
     api.on('didFinishLaunching', () => this.cleanup());
   }
@@ -409,6 +482,45 @@ class WindyCameraPlatform {
     const owner = this.instances.find((i) => i.uuids && i.uuids.includes(accessory.UUID));
     if (owner) owner.configureAccessory(accessory);
     else (this.orphans = this.orphans || []).push(accessory);
+  }
+
+  // Runs once at the start, before the cameras: finds accessories whose saved identity is missing, and saves all identities.
+  recover() {
+    const { Service, Characteristic } = this.api.hap;
+    const orphans = this.orphans || [];
+    const adopt = (inst, camera, sensors) => {
+      const identity = { camera, sensors };
+      this.locs.set(inst.opts.loc, identity);
+      inst.setIdentity(identity);
+      this.orphans = (this.orphans || []).filter((a) => {
+        if (!inst.uuids.includes(a.UUID)) return true;
+        inst.configureAccessory(a);
+        return false;
+      });
+    };
+    const lost = this.instances.filter((i) => i.opts.loc && this.fresh.has(i.opts.loc) && !i.cachedAccessories.size);
+    for (const inst of lost) {
+      // ids.json was deleted: the sensors know which camera they belong to
+      const a = orphans.find((x) => {
+        const w = x.context && x.context.windy;
+        return w && w.camera && w.key === inst.opts.key && (w.key !== 'loc' || (w.id && w.id === inst.opts.id));
+      });
+      if (a) { adopt(inst, a.context.windy.camera, a.UUID); continue; }
+      if (inst.opts.key !== 'main') continue;
+      // updated and renamed at the same time: the only camera left without an owner is this one
+      const names = new Set();
+      for (const x of orphans) {
+        const info = x.getService(Service.AccessoryInformation);
+        const shown = [x.displayName, info && info.getCharacteristic(Characteristic.Name).value].filter(Boolean).map(String);
+        for (const n of shown.flatMap((s) => [s, s.replace(/ Sensors$/, '')])) {
+          const old = LocationInstance.identityOf(this.api.hap, n);
+          if (old.camera === x.UUID || old.sensors === x.UUID) names.add(n);
+        }
+      }
+      if (names.size === 1) { const old = LocationInstance.identityOf(this.api.hap, [...names][0]); adopt(inst, old.camera, old.sensors); }
+    }
+    const entries = [...this.locs].map(([l, identity]) => ({ ...l, ...identity }));
+    try { this.ids.save(entries, this.skipped); } catch (e) { this.instances[0].log.warn(`Could not save the camera identities: ${e.message}`); }
   }
 
   // Shows "No Response" for accessories that are kept but that nothing controls right now.

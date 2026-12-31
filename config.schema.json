@@ -1764,6 +1764,10 @@
         "items": {
           "type": "object",
           "properties": {
+            "id": {
+              "title": "Fixed ID (set by the settings screen)",
+              "type": "string"
+            },
             "name": {
               "title": "Camera name / שם המצלמה",
               "type": "string"

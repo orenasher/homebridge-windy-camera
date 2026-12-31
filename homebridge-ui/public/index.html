@@ -310,6 +310,12 @@
     var x = X[lang], host = $('extraBox'); host.innerHTML = '';
     var h = document.createElement('label'); h.className = 't'; h.textContent = x.xl; host.appendChild(h);
     var list = cfg.extraLocations = Array.isArray(cfg.extraLocations) ? cfg.extraLocations : [];
+    // a fixed id, so a new name or place keeps the same accessories in Home (older settings: the position is the first id)
+    var newId = function () { return 'loc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+    list.forEach(function (loc, i) {
+      var pos = 'loc' + (i + 2);
+      if (!loc.id) loc.id = list.some(function (o) { return o.id === pos; }) ? newId() : pos;
+    });
     list.forEach(function (loc, i) {
       var row = document.createElement('div'); row.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)';
       var nm = document.createElement('input'); nm.type = 'text'; nm.placeholder = x.xlName; nm.value = loc.name || ''; nm.style.width = '100%';
@@ -330,7 +336,6 @@
             if (!a || !a.length) { msg.textContent = x.addrNone; return; }
             var la = parseFloat(a[0].lat), lo = parseFloat(a[0].lon); if (!isFinite(la) || !isFinite(lo)) { msg.textContent = x.addrNone; return; }
             loc.lat = la; loc.lon = lo; loc.locationName = q; delete loc.city;
-            if (!loc.name) { loc.name = q; nm.value = q; }
             msg.textContent = x.xlSet + a[0].display_name.split(',').slice(0, 3).join(','); pushCfg();
           }).catch(function () { msg.textContent = x.addrFail; });
       };
@@ -339,7 +344,7 @@
     });
     if (list.length < 3) {
       var add = document.createElement('button'); add.type = 'button'; add.className = 'btn'; add.style.marginTop = '10px'; add.textContent = '+ ' + x.xlAdd;
-      add.onclick = function () { list.push({ name: '' }); renderExtraLocs(); };
+      add.onclick = function () { list.push({ id: newId(), name: '' }); renderExtraLocs(); };
       host.appendChild(add);
     }
     if (!list.length) { var hh = document.createElement('div'); hh.className = 'hint'; hh.textContent = x.xlHint; host.appendChild(hh); }

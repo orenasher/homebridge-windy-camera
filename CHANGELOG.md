@@ -1,5 +1,18 @@
 # Changelog · מה חדש
 
+## 2.11.2
+
+- 🏷️ **Rename a camera without losing anything** – a new camera name, a new language or a new place now keeps the same camera and sensors in Apple Home, with their rooms and automations. Until now the sensors were removed and the camera had to be added again. Nothing changes when you update.
+- 🔒 **Your location stays out of the log** – the place name, the coordinates and a typed address are no longer written to the Homebridge log, also not in error messages. Extra locations appear as "Location 2".
+- 🌧️ **Still raining after a restart** – the rain sensor keeps its last state after a restart until there are enough readings, instead of first saying "no rain".
+- ⏱️ **The weather no longer gets stuck** – when a weather server stops in the middle of an answer, the plugin gives up and tries again.
+- 👯 **Two locations with the same name** now both work.
+- 🏷️ **שינוי שם של מצלמה בלי לאבד כלום** – שם חדש, שפה חדשה או מקום חדש משאירים את אותה מצלמה ואותם חיישנים באפליקציית הבית, עם החדרים והאוטומציות. עד עכשיו החיישנים הוסרו והיה צריך להוסיף את המצלמה מחדש. שום דבר לא משתנה בעדכון.
+- 🔒 **המיקום שלכם לא מופיע בלוג** – שם המקום, הקואורדינטות וכתובת שהקלדתם כבר לא נכתבים בלוג של Homebridge, גם לא בהודעות שגיאה. מיקומים נוספים מופיעים כ"מיקום 2".
+- 🌧️ **עדיין יורד גשם אחרי הפעלה מחדש** – חיישן הגשם שומר על המצב האחרון עד שיש מספיק מדידות, במקום לדווח קודם "אין גשם".
+- ⏱️ **מזג האוויר כבר לא נתקע** – כששרת מזג אוויר מפסיק באמצע תשובה, הפלאגין מוותר ומנסה שוב.
+- 👯 **שני מיקומים עם אותו שם** עובדים עכשיו שניהם.
+
 ## 2.11.1
 
 - 🌦️ **No old readings** – when the weather can't be updated for more than 3 hours, the sensors show "No Response" instead of staying on the last reading (such as "raining").
